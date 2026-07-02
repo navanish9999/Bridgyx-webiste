@@ -20,39 +20,165 @@ export default function App() {
   const [directDeskOpen, setDirectDeskOpen] = useState<boolean>(false);
   const { t, language } = useLanguage();
 
+  // Dynamic Routing Logic & Initial URL Pathname Sync
+  useEffect(() => {
+    const handleLocationChange = () => {
+      const path = window.location.pathname.replace(/^\/|\/$/g, '');
+      if (['why-representation', 'programs', 'mice', 'faq'].includes(path)) {
+        setActiveTab(path);
+        setDirectDeskOpen(false);
+      } else if (path === 'contact') {
+        setActiveTab('overview');
+        setDirectDeskOpen(true);
+      } else {
+        setActiveTab('overview');
+        setDirectDeskOpen(false);
+      }
+    };
+
+    // Initial sync
+    handleLocationChange();
+
+    // Listen for back/forward navigation
+    window.addEventListener('popstate', handleLocationChange);
+    return () => window.removeEventListener('popstate', handleLocationChange);
+  }, []);
+
+  // Update document title, descriptions, canonical links dynamically
+  useEffect(() => {
+    let pathSuffix = '';
+    let pageTitle = 'BRIDGYX | Global Business Development Firm';
+    let pageDesc = 'BRIDGYX is a premier global business development and market representation firm, acting as your trusted growth partner in India.';
+
+    if (directDeskOpen) {
+      pathSuffix = 'contact';
+      pageTitle = 'Contact BRIDGYX | Global Business Development Firm';
+      pageDesc = 'Get in touch with the direct representation desk of BRIDGYX for global growth, market representation, and business partnership in India.';
+    } else {
+      switch (activeTab) {
+        case 'overview':
+          pathSuffix = '';
+          pageTitle = 'BRIDGYX | Global Business Development Firm';
+          break;
+        case 'why-representation':
+          pathSuffix = 'why-representation';
+          pageTitle = 'Market Representation | BRIDGYX';
+          pageDesc = 'Discover why local representation matters. BRIDGYX acts as your local growth partner to expand your brand presence and market share in India.';
+          break;
+        case 'programs':
+          pathSuffix = 'programs';
+          pageTitle = 'Growth Programs | BRIDGYX';
+          pageDesc = 'Accelerate your brand in India with curated client growth programs, strategic localized positioning, and business development campaigns.';
+          break;
+        case 'mice':
+          pathSuffix = 'mice';
+          pageTitle = 'MICE Ecosystem | BRIDGYX';
+          pageDesc = 'Optimize your meetings, incentives, conferences, exhibitions, and corporate events with the robust MICE Ecosystem from BRIDGYX.';
+          break;
+        case 'faq':
+          pathSuffix = 'faq';
+          pageTitle = 'FAQ | BRIDGYX';
+          pageDesc = 'Frequently asked questions about our global business development model, market representation services, and India market expansion strategies.';
+          break;
+      }
+    }
+
+    // Update document title
+    document.title = pageTitle;
+
+    // Update meta description
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute('content', pageDesc);
+    }
+
+    // Update canonical link
+    const canonicalUrl = `https://www.bridgyx.in/${pathSuffix}`;
+    let canonicalLink = document.querySelector('link[rel="canonical"]');
+    if (canonicalLink) {
+      canonicalLink.setAttribute('href', canonicalUrl);
+    } else {
+      const link = document.createElement('link');
+      link.rel = 'canonical';
+      link.href = canonicalUrl;
+      document.head.appendChild(link);
+    }
+
+    // Update Open Graph tags
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) ogUrl.setAttribute('content', canonicalUrl);
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', pageTitle);
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute('content', pageDesc);
+
+    // Update Twitter tags
+    const twitterUrl = document.querySelector('meta[property="twitter:url"]');
+    if (twitterUrl) twitterUrl.setAttribute('content', canonicalUrl);
+    const twitterTitle = document.querySelector('meta[property="twitter:title"]');
+    if (twitterTitle) twitterTitle.setAttribute('content', pageTitle);
+    const twitterDesc = document.querySelector('meta[property="twitter:description"]');
+    if (twitterDesc) twitterDesc.setAttribute('content', pageDesc);
+  }, [activeTab, directDeskOpen]);
+
+  // Safe navigation helpers
+  const handleTabChange = (tabId: string) => {
+    setActiveTab(tabId);
+    setDirectDeskOpen(false);
+    const newPath = tabId === 'overview' ? '/' : `/${tabId}`;
+    if (window.location.pathname !== newPath) {
+      window.history.pushState(null, '', newPath);
+    }
+  };
+
+  const handleContactOpen = () => {
+    setDirectDeskOpen(true);
+    if (window.location.pathname !== '/contact') {
+      window.history.pushState(null, '', '/contact');
+    }
+  };
+
+  const handleContactClose = () => {
+    setDirectDeskOpen(false);
+    const prevPath = activeTab === 'overview' ? '/' : `/${activeTab}`;
+    if (window.location.pathname !== prevPath) {
+      window.history.pushState(null, '', prevPath);
+    }
+  };
+
   // Esc keyboard handler for modal close
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setDirectDeskOpen(false);
+        handleContactClose();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  }, [activeTab]);
 
   const renderActiveView = () => {
     switch (activeTab) {
       case 'overview':
         return (
           <HomeHub 
-            onLearnMore={(tabId) => setActiveTab(tabId)} 
-            onContactClick={() => setDirectDeskOpen(true)} 
+            onLearnMore={handleTabChange} 
+            onContactClick={handleContactOpen} 
           />
         );
       case 'why-representation':
-        return <RepresentationMatters onContactClick={() => setDirectDeskOpen(true)} />;
+        return <RepresentationMatters onContactClick={handleContactOpen} />;
       case 'programs':
-        return <GrowthPrograms onContactClick={() => setDirectDeskOpen(true)} />;
+        return <GrowthPrograms onContactClick={handleContactOpen} />;
       case 'mice':
-        return <MiceEcosystem onContactClick={() => setDirectDeskOpen(true)} />;
+        return <MiceEcosystem onContactClick={handleContactOpen} />;
       case 'faq':
-        return <FAQSection onContactClick={() => setDirectDeskOpen(true)} />;
+        return <FAQSection onContactClick={handleContactOpen} />;
       default:
         return (
           <HomeHub 
-            onLearnMore={(tabId) => setActiveTab(tabId)} 
-            onContactClick={() => setDirectDeskOpen(true)} 
+            onLearnMore={handleTabChange} 
+            onContactClick={handleContactOpen} 
           />
         );
     }
@@ -65,8 +191,8 @@ export default function App() {
         {/* Navigation Header */}
         <Header 
           activeTab={activeTab} 
-          setActiveTab={setActiveTab} 
-          onContactClick={() => setDirectDeskOpen(true)} 
+          setActiveTab={handleTabChange} 
+          onContactClick={handleContactOpen} 
         />
 
         {/* Dynamic Interactive Tab View Container */}
@@ -86,14 +212,14 @@ export default function App() {
       </div>
 
       {/* Footer Section */}
-      <Footer onTabClick={(tabId) => setActiveTab(tabId)} />
+      <Footer onTabClick={handleTabChange} />
 
       {/* Direct Representation Desk Info Overlay (Purely Info, NO INPUT FORMS!) */}
       <AnimatePresence>
         {directDeskOpen && (
           <div 
             className="fixed inset-0 bg-navy-950/60 backdrop-blur-md z-[100] flex items-center justify-center p-4"
-            onClick={() => setDirectDeskOpen(false)}
+            onClick={handleContactClose}
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 15 }}
@@ -109,7 +235,7 @@ export default function App() {
                 <div className="absolute top-0 right-0 w-32 h-32 bg-gold-500/10 rounded-full blur-2xl"></div>
                 
                 <button 
-                  onClick={() => setDirectDeskOpen(false)}
+                  onClick={handleContactClose}
                   className="absolute top-6 right-6 p-2 rounded-full bg-white/5 hover:bg-white/10 text-white/70 hover:text-white transition-colors cursor-pointer"
                   title="Close panel"
                 >
