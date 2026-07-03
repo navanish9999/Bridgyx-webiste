@@ -1,6 +1,7 @@
 import React from 'react';
 import { Linkedin, Instagram, CheckCircle, MessageCircle } from 'lucide-react';
 import Logo from './Logo';
+import { useLanguage } from '../LanguageContext';
 
 interface FooterProps {
   onTabClick: (tabId: string) => void;
@@ -8,9 +9,19 @@ interface FooterProps {
 
 export default function Footer({ onTabClick }: FooterProps) {
   const currentYear = new Date().getFullYear();
+  const { t, language } = useLanguage();
+
+  // Localized navigation items
+  const quickLinks = [
+    { id: 'overview', label: t('navHome') },
+    { id: 'why-representation', label: t('pillarsTitle') },
+    { id: 'programs', label: t('progTitle') },
+    { id: 'mice', label: t('miceTitle') },
+    { id: 'faq', label: t('faqTitle') }
+  ];
 
   return (
-    <footer className="bg-navy-950 text-white border-t border-slate-800 pt-16 pb-12 text-left relative overflow-hidden">
+    <footer className="bg-navy-950 text-white border-t border-slate-800 pt-16 pb-12 text-left relative overflow-hidden" dir={language === 'ar' ? 'rtl' : 'ltr'}>
       {/* Background decoration */}
       <div className="absolute bottom-0 right-0 w-96 h-96 bg-gold-500/5 rounded-full blur-3xl pointer-events-none"></div>
 
@@ -22,24 +33,42 @@ export default function Footer({ onTabClick }: FooterProps) {
             <Logo variant="light" size="md" />
 
             <p className="text-xs text-slate-400 font-light leading-relaxed max-w-sm">
-              We operate as your dedicated on-ground representation team in India — aligning strategy, managing local compliance, and scaling B2B distributor networks.
+              {t('footDesc')}
             </p>
 
             {/* Commitment Quote from Page 12 of the blueprint */}
             <div className="p-4 bg-navy-900 rounded-xl border border-gold-500/10 max-w-sm">
               <div className="flex items-center gap-x-2 text-gold-500 mb-1">
                 <CheckCircle className="w-3.5 h-3.5" />
-                <span className="text-[10px] font-bold tracking-wider uppercase">Our Response Commitment</span>
+                <span className="text-[10px] font-bold tracking-wider uppercase">
+                  {language === 'ko' ? '대답 약속' :
+                   language === 'ja' ? '返信のコミットメント' :
+                   language === 'zh' ? '我们的回复承诺' :
+                   language === 'ar' ? 'التزامنا بالرد' :
+                   language === 'es' ? 'Nuestro Compromiso de Respuesta' :
+                   language === 'fr' ? 'Notre Engagement de Réponse' :
+                   language === 'de' ? 'Unsere Antwortzusage' :
+                   language === 'ru' ? 'Наше обязательство по ответу' :
+                   'Our Response Commitment'}
+                </span>
               </div>
               <p className="font-serif italic text-xs text-slate-300 leading-normal">
-                "We respond within one business day."
+                {language === 'ko' ? '"영업일 기준 1일 이내에 답변드립니다."' :
+                 language === 'ja' ? '"営業日1日以内に返信いたします。"' :
+                 language === 'zh' ? '"我们会在一个工作日内回复。"' :
+                 language === 'ar' ? '"نرد خلال يوم عمل واحد."' :
+                 language === 'es' ? '"Respondemos dentro de un día hábil."' :
+                 language === 'fr' ? '"Nous répondons sous un jour ouvrable."' :
+                 language === 'de' ? '"Wir antworten innerhalb eines Werktages."' :
+                 language === 'ru' ? '"Мы отвечаем в течение одного рабочего дня."' :
+                 '"We respond within one business day."'}
               </p>
             </div>
 
             {/* LinkedIn & Instagram Icons - explicitly requested to open in new tab */}
             <div className="space-y-2.5">
               <span className="text-[9px] font-bold uppercase tracking-widest text-slate-500 block">
-                Official Channels
+                {t('footChannel')}
               </span>
               <div className="flex gap-x-3">
                 <a 
@@ -76,16 +105,18 @@ export default function Footer({ onTabClick }: FooterProps) {
           {/* Quick Links Section */}
           <div className="lg:col-span-3 space-y-4">
             <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500 block">
-              Dashboard Navigation
+              {language === 'ko' ? '대시보드 내비게이션' :
+               language === 'ja' ? 'ナビゲーション' :
+               language === 'zh' ? '导航菜单' :
+               language === 'ar' ? 'التنقل في الموقع' :
+               language === 'es' ? 'Navegación del Panel' :
+               language === 'fr' ? 'Navigation' :
+               language === 'de' ? 'Navigation' :
+               language === 'ru' ? 'Навигация' :
+               'Dashboard Navigation'}
             </span>
             <div className="flex flex-col gap-y-2.5 text-xs">
-              {[
-                { id: 'overview', label: 'Home Hub' },
-                { id: 'why-representation', label: 'Why Representation' },
-                { id: 'programs', label: 'Programs Hub' },
-                { id: 'mice', label: 'MICE Ecosystem' },
-                { id: 'faq', label: 'Objections & FAQ' }
-              ].map((item) => (
+              {quickLinks.map((item) => (
                 <button
                   key={item.id}
                   onClick={() => {
@@ -93,8 +124,9 @@ export default function Footer({ onTabClick }: FooterProps) {
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
                   className="text-left text-slate-400 hover:text-gold-500 transition-colors cursor-pointer"
+                  style={{ whiteSpace: 'pre-line' }}
                 >
-                  {item.label}
+                  {item.label.replace('\n', ' ')}
                 </button>
               ))}
             </div>
@@ -103,13 +135,13 @@ export default function Footer({ onTabClick }: FooterProps) {
           {/* Direct Contact Desk Section (Strictly NO FORMS) */}
           <div className="lg:col-span-4 space-y-6">
             <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500 block">
-              Direct Contact Desk
+              {t('footDesk')}
             </span>
             <div className="space-y-5 text-xs font-light">
               {/* PHONE SECTION */}
               <div className="space-y-1">
                 <span className="font-cormorant font-bold text-[11px] tracking-[0.25em] text-[#C9A84C] uppercase block">
-                  PHONE
+                  {t('footPhone')}
                 </span>
                 <div className="flex flex-col gap-y-1 text-slate-400 font-sans">
                   <a href="tel:+917676582149" className="hover:text-[#C9A84C] transition-colors duration-150">
@@ -124,7 +156,7 @@ export default function Footer({ onTabClick }: FooterProps) {
               {/* EMAIL SECTION */}
               <div className="space-y-1">
                 <span className="font-cormorant font-bold text-[11px] tracking-[0.25em] text-[#C9A84C] uppercase block">
-                  EMAIL
+                  {t('footEmail')}
                 </span>
                 <div className="flex flex-col gap-y-1 text-slate-400 font-sans">
                   <a href="mailto:business@bridgyx.in" className="hover:text-[#C9A84C] transition-colors duration-150">
@@ -139,7 +171,7 @@ export default function Footer({ onTabClick }: FooterProps) {
               {/* ADDRESS SECTION */}
               <div className="space-y-1">
                 <span className="font-cormorant font-bold text-[11px] tracking-[0.25em] text-[#C9A84C] uppercase block">
-                  ADDRESS
+                  {t('footAddress')}
                 </span>
                 <p className="text-slate-400 font-sans leading-relaxed">
                   0407, Godrej Ananda, KIADB, Gummanahalli, Bagaluru, Bengaluru, Karnataka 562149
@@ -153,11 +185,31 @@ export default function Footer({ onTabClick }: FooterProps) {
         {/* Bottom Line Info */}
         <div className="mt-12 flex flex-col md:flex-row items-center justify-between gap-y-4 text-[11px] text-slate-500 font-light">
           <div>
-            &copy; {currentYear} BRIDGYX. India Growth Partner &amp; Global Business Development Firm. All rights reserved.
+            {t('footCopyright').replace('2026', String(currentYear))}
           </div>
           <div className="flex gap-x-6">
-            <span className="hover:text-gold-500 transition-colors cursor-pointer" onClick={() => onTabClick('faq')}>Terms of Engagement</span>
-            <span className="hover:text-gold-500 transition-colors cursor-pointer" onClick={() => onTabClick('faq')}>Compliance</span>
+            <span className="hover:text-gold-500 transition-colors cursor-pointer" onClick={() => onTabClick('faq')}>
+              {language === 'ko' ? '이용 약관' :
+               language === 'ja' ? '利用規約' :
+               language === 'zh' ? '服务条款' :
+               language === 'ar' ? 'شروط الخدمة' :
+               language === 'es' ? 'Términos de Compromiso' :
+               language === 'fr' ? 'Conditions d\'Engagement' :
+               language === 'de' ? 'Nutzungsbedingungen' :
+               language === 'ru' ? 'Условия обслуживания' :
+               'Terms of Engagement'}
+            </span>
+            <span className="hover:text-gold-500 transition-colors cursor-pointer" onClick={() => onTabClick('faq')}>
+              {language === 'ko' ? '준법 감시' :
+               language === 'ja' ? 'コンプライアンス' :
+               language === 'zh' ? '合规性' :
+               language === 'ar' ? 'الامتثال' :
+               language === 'es' ? 'Cumplimiento' :
+               language === 'fr' ? 'Conformité' :
+               language === 'de' ? 'Compliance' :
+               language === 'ru' ? 'Соответствие стандартам' :
+               'Compliance'}
+            </span>
             <span className="hover:text-gold-500 transition-colors cursor-pointer" onClick={() => onTabClick('faq')}>SLA</span>
           </div>
           <div className="flex items-center gap-x-2 text-[10px] font-mono tracking-widest text-gold-500/60">

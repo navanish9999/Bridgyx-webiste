@@ -18,6 +18,18 @@ export default function LanguageSwitcher() {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
+  const labels: Record<string, string> = {
+    en: 'Select Language',
+    es: 'Seleccionar idioma',
+    fr: 'Choisir la langue',
+    de: 'Sprache auswählen',
+    ko: '언어 선택',
+    ja: '言語を選択',
+    ru: 'Выбрать язык',
+    zh: '选择语言',
+    ar: 'اختر اللغة'
+  };
+
   return (
     <div className="relative inline-block text-left" ref={dropdownRef}>
       <button
@@ -34,7 +46,9 @@ export default function LanguageSwitcher() {
       {isOpen && (
         <div className="absolute right-0 mt-2 w-48 bg-white rounded-2xl shadow-xl border border-slate-100 py-2 z-[60] max-h-80 overflow-y-auto scrollbar-thin scrollbar-thumb-slate-200">
           <div className="px-3 py-1.5 border-b border-slate-50 mb-1">
-            <span className="text-[9px] font-bold text-slate-400 tracking-wider uppercase">Select Language</span>
+            <span className="text-[9px] font-bold text-slate-400 tracking-wider uppercase">
+              {labels[language] || labels['en']}
+            </span>
           </div>
           {languages.map((lang) => {
             const isSelected = lang.code === language;
