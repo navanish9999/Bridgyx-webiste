@@ -13,6 +13,8 @@ import GrowthPrograms from './components/GrowthPrograms';
 import MiceEcosystem from './components/MiceEcosystem';
 import FAQSection from './components/FAQSection';
 import Footer from './components/Footer';
+import PrivacyPolicy from './components/PrivacyPolicy';
+import TermsOfEngagement from './components/TermsOfEngagement';
 import { useLanguage } from './LanguageContext';
 
 export default function App() {
@@ -24,7 +26,7 @@ export default function App() {
   useEffect(() => {
     const handleLocationChange = () => {
       const path = window.location.pathname.replace(/^\/|\/$/g, '');
-      if (['why-representation', 'programs', 'mice', 'faq'].includes(path)) {
+      if (['why-representation', 'programs', 'mice', 'faq', 'privacy-policy', 'terms-of-engagement'].includes(path)) {
         setActiveTab(path);
         setDirectDeskOpen(false);
       } else if (path === 'contact') {
@@ -80,6 +82,16 @@ export default function App() {
           pageTitle = 'FAQ | BRIDGYX';
           pageDesc = 'Frequently asked questions about our global business development model, market representation services, and India market expansion strategies.';
           break;
+        case 'privacy-policy':
+          pathSuffix = 'privacy-policy';
+          pageTitle = 'Privacy Policy | BRIDGYX';
+          pageDesc = 'Review the corporate privacy policies, data security, and confidentiality commitment of BRIDGYX.';
+          break;
+        case 'terms-of-engagement':
+          pathSuffix = 'terms-of-engagement';
+          pageTitle = 'Terms of Engagement | BRIDGYX';
+          pageDesc = 'Review the operational and legal guidelines governing BRIDGYX market representation services.';
+          break;
       }
     }
 
@@ -123,6 +135,10 @@ export default function App() {
 
   // Safe navigation helpers
   const handleTabChange = (tabId: string) => {
+    if (tabId === 'contact') {
+      handleContactOpen();
+      return;
+    }
     setActiveTab(tabId);
     setDirectDeskOpen(false);
     const newPath = tabId === 'overview' ? '/' : `/${tabId}`;
@@ -174,6 +190,10 @@ export default function App() {
         return <MiceEcosystem onContactClick={handleContactOpen} />;
       case 'faq':
         return <FAQSection onContactClick={handleContactOpen} />;
+      case 'privacy-policy':
+        return <PrivacyPolicy />;
+      case 'terms-of-engagement':
+        return <TermsOfEngagement />;
       default:
         return (
           <HomeHub 

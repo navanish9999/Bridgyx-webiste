@@ -188,7 +188,18 @@ export default function Footer({ onTabClick }: FooterProps) {
             {t('footCopyright').replace('2026', String(currentYear))}
           </div>
           <div className="flex gap-x-6">
-            <span className="hover:text-gold-500 transition-colors cursor-pointer" onClick={() => onTabClick('faq')}>
+            <span className="hover:text-gold-500 transition-colors cursor-pointer" onClick={() => onTabClick('privacy-policy')}>
+              {language === 'ko' ? '개인정보 처리방침' :
+               language === 'ja' ? 'プライバシーポリシー' :
+               language === 'zh' ? '隐私政策' :
+               language === 'ar' ? 'سياسة الخصوصية' :
+               language === 'es' ? 'Política de Privacidad' :
+               language === 'fr' ? 'Politique de Confidentialité' :
+               language === 'de' ? 'Datenschutzerklärung' :
+               language === 'ru' ? 'Политика конфиденциальности' :
+               'Privacy Policy'}
+            </span>
+            <span className="hover:text-gold-500 transition-colors cursor-pointer" onClick={() => onTabClick('terms-of-engagement')}>
               {language === 'ko' ? '이용 약관' :
                language === 'ja' ? '利用規約' :
                language === 'zh' ? '服务条款' :
@@ -199,25 +210,30 @@ export default function Footer({ onTabClick }: FooterProps) {
                language === 'ru' ? 'Условия обслуживания' :
                'Terms of Engagement'}
             </span>
-            <span className="hover:text-gold-500 transition-colors cursor-pointer" onClick={() => onTabClick('faq')}>
-              {language === 'ko' ? '준법 감시' :
-               language === 'ja' ? 'コンプライアンス' :
-               language === 'zh' ? '合规性' :
-               language === 'ar' ? 'الامتثال' :
-               language === 'es' ? 'Cumplimiento' :
-               language === 'fr' ? 'Conformité' :
-               language === 'de' ? 'Compliance' :
-               language === 'ru' ? 'Соответствие стандартам' :
-               'Compliance'}
+            <span className="hover:text-gold-500 transition-colors cursor-pointer" onClick={() => onTabClick('contact')}>
+              {language === 'ko' ? '문의하기' :
+               language === 'ja' ? 'お問い合わせ' :
+               language === 'zh' ? '联系我们' :
+               language === 'ar' ? 'اتصل بنا' :
+               language === 'es' ? 'Contacto' :
+               language === 'fr' ? 'Contact' :
+               language === 'de' ? 'Kontakt' :
+               language === 'ru' ? 'Контакты' :
+               'Contact'}
             </span>
-            <span className="hover:text-gold-500 transition-colors cursor-pointer" onClick={() => onTabClick('faq')}>SLA</span>
           </div>
           <div className="flex items-center gap-x-2 text-[10px] font-mono tracking-widest text-gold-500/60">
-            <span>MUMBAI</span>
-            <span>•</span>
-            <span>SEOUL</span>
-            <span>•</span>
-            <span>MUNICH</span>
+            <span>
+              {language === 'ko' ? '벵갈루루 본사' :
+               language === 'ja' ? 'ベンガルール本社' :
+               language === 'zh' ? '班加罗尔总部' :
+               language === 'ar' ? 'المقر الرئيسي في بنغالور' :
+               language === 'es' ? 'SEDE EN BENGALURU' :
+               language === 'fr' ? 'SIÈGE À BENGALURU' :
+               language === 'de' ? 'HAUPTSITZ IN BENGALURU' :
+               language === 'ru' ? 'ШТАБ-КВАРТИРА В БАНГАЛОРЕ' :
+               'HEADQUARTERED IN BENGALURU'}
+            </span>
           </div>
         </div>
 

@@ -173,7 +173,11 @@ export const translations: Record<LanguageCode, Record<string, any>> = {
     contactEmailSub: "Submit portfolio sheets, regulatory parameters, or scheduling options.",
     contactPhoneLabel: "DIRECT PHONE & WHATSAPP",
     contactPhoneSub: "Chat with a senior business development director in real time.",
-    contactHeadquartersLabel: "REGIONAL HEADQUARTERS"
+    contactHeadquartersLabel: "REGIONAL HEADQUARTERS",
+    ctaTitle: "Ready to Build Your Commercial Presence in India?",
+    ctaDesc: "Deploy BRIDGYX on-the-ground representation. We execute your growth strategy, secure key distributors, and establish your permanent market footprint.",
+    btnContactOurDesk: "Contact Our Desk",
+    btnWhyRep: "Why Representation Works"
   },
   es: {
     navHome: "CENTRO DE\nINICIO",
@@ -314,7 +318,11 @@ export const translations: Record<LanguageCode, Record<string, any>> = {
     contactEmailSub: "Envíe su cartera, parámetros regulatorios o propuestas de agenda.",
     contactPhoneLabel: "TELÉFONO DIRECTO Y WHATSAPP",
     contactPhoneSub: "Hable con un director de desarrollo de negocios en tiempo real.",
-    contactHeadquartersLabel: "OFICINA REGIONAL"
+    contactHeadquartersLabel: "OFICINA REGIONAL",
+    ctaTitle: "¿Listo para establecer su presencia comercial en la India?",
+    ctaDesc: "Despliegue la representación sobre el terreno de BRIDGYX. Ejecutamos su estrategia de crecimiento, aseguramos distribuidores clave y establecemos su presencia permanente en el mercado.",
+    btnContactOurDesk: "Contactar a Nuestra Mesa",
+    btnWhyRep: "Por Qué Funciona la Representación"
   },
   fr: {
     navHome: "Accueil Hub",
@@ -455,7 +463,11 @@ export const translations: Record<LanguageCode, Record<string, any>> = {
     contactEmailSub: "Envoyez votre portefeuille, vos paramètres réglementaires ou vos propositions.",
     contactPhoneLabel: "LIGNE DIRECTE ET WHATSAPP",
     contactPhoneSub: "Discutez en temps réel avec un responsable du développement commercial.",
-    contactHeadquartersLabel: "SIÈGE RÉGIONAL"
+    contactHeadquartersLabel: "SIÈGE RÉGIONAL",
+    ctaTitle: "Prêt à établir votre présence commerciale en Inde ?",
+    ctaDesc: "Déployez la représentation sur le terrain de BRIDGYX. Nous exécutons votre stratégie de croissance, sécurisons les distributeurs clés et établissons votre présence permanente sur le marché.",
+    btnContactOurDesk: "Contacter Notre Bureau",
+    btnWhyRep: "Pourquoi la Représentation Fonctionne"
   },
   de: {
     navHome: "Startseite Hub",
@@ -596,7 +608,11 @@ export const translations: Record<LanguageCode, Record<string, any>> = {
     contactEmailSub: "Senden Sie uns Portfolio-Unterlagen, regulatorische Parameter oder Terminvorschläge.",
     contactPhoneLabel: "DIREKTTELEFON & WHATSAPP",
     contactPhoneSub: "Sprechen Sie direkt mit einem Mitglied der Geschäftsführung.",
-    contactHeadquartersLabel: "REGIONALE ZENTRALE"
+    contactHeadquartersLabel: "REGIONALE ZENTRALE",
+    ctaTitle: "Bereit, Ihre kommerzielle Präsenz in Indien aufzubauen?",
+    ctaDesc: "Nutzen Sie die Vor-Ort-Vertretung von BRIDGYX. Wir führen Ihre Wachstumsstrategie aus, sichern wichtige Vertriebspartner und etablieren Ihre dauerhafte Marktpräsenz.",
+    btnContactOurDesk: "Kontaktieren Sie unseren Desk",
+    btnWhyRep: "Warum Repräsentanz funktioniert"
   },
   ko: {
     navHome: "홈 허브",
@@ -737,7 +753,11 @@ export const translations: Record<LanguageCode, Record<string, any>> = {
     contactEmailSub: "귀사의 회사 소개서, 인허가 조건, 미팅 가능 시간 등을 보내주십시오.",
     contactPhoneLabel: "카카오톡 및 실시간 왓츠앱 문의",
     contactPhoneSub: "현지 임원급 사업 개발 이사와 실시간 즉시 상담이 가능합니다.",
-    contactHeadquartersLabel: "아시아/인도 통합 본부"
+    contactHeadquartersLabel: "아시아/인도 통합 본부",
+    ctaTitle: "인도 내 상업적 입지를 구축할 준비가 되셨습니까?",
+    ctaDesc: "BRIDGYX의 현지 밀착형 대행을 가동하십시오. 당사는 귀사의 성장 전략을 실행하고, 핵심 유통망을 확보하며, 영구적인 시장 입지를 수립합니다.",
+    btnContactOurDesk: "당사 데스크에 문의",
+    btnWhyRep: "현지 대행이 작동하는 이유"
   },
   ja: {
     navHome: "ホームハブ",
@@ -878,7 +898,11 @@ export const translations: Record<LanguageCode, Record<string, any>> = {
     contactEmailSub: "貴社製品カタログ、クリアランス等の前提情報、希望面談時間などをお寄せください。",
     contactPhoneLabel: "実時間チャット・直通WhatsApp",
     contactPhoneSub: "現地の事業開発役員とダイレクトにチャット商談が可能です。",
-    contactHeadquartersLabel: "アジア統合・インド統括本社"
+    contactHeadquartersLabel: "アジア統合・インド統括本社",
+    ctaTitle: "インドにおける商業的プレゼンスを構築する準備はできていますか？",
+    ctaDesc: "BRIDGYXの現地密着型マーケット代表を配備してください。私たちは貴社の成長戦略を実行し、主要なディストリビューターを確保し、永続的な市場基盤を確立します。",
+    btnContactOurDesk: "担当デスクに問い合わせる",
+    btnWhyRep: "現地代表が機能する理由"
   },
   ru: {
     navHome: "Главный хаб",
@@ -1019,7 +1043,11 @@ export const translations: Record<LanguageCode, Record<string, any>> = {
     contactEmailSub: "Направьте нам портфолио продукции, регуляторные параметры или предложение по графику встреч.",
     contactPhoneLabel: "ПРЯМАЯ СВЯЗЬ И WHATSAPP",
     contactPhoneSub: "Свяжитесь с директором по развитию бизнеса в реальном времени.",
-    contactHeadquartersLabel: "РЕГИОНАЛЬНАЯ ШТАБ-КВАРТИРА"
+    contactHeadquartersLabel: "РЕГИОНАЛЬНАЯ ШТАБ-КВАРТИРА",
+    ctaTitle: "Готовы установить свое коммерческое присутствие в Индии?",
+    ctaDesc: "Задействуйте локальное представительство BRIDGYX. Мы реализуем вашу стратегию роста, закрепим ключевых дистрибьюторов и создадим постоянное присутствие на рынке.",
+    btnContactOurDesk: "Связаться с Нашим Отделом",
+    btnWhyRep: "Почему Работает Представительство"
   },
   zh: {
     navHome: "核心枢纽",
@@ -1160,7 +1188,11 @@ export const translations: Record<LanguageCode, Record<string, any>> = {
     contactEmailSub: "发送您的公司介绍、资质合规条件、面谈期望时间等关键信息。",
     contactPhoneLabel: "即时通讯直联 WhatsApp",
     contactPhoneSub: "可直接与印度当地的业务开发董事会成员开展实时洽谈沟通。",
-    contactHeadquartersLabel: "亚太/印度综合总部"
+    contactHeadquartersLabel: "亚太/印度综合总部",
+    ctaTitle: "准备好在印度建立您的商业版图了吗？",
+    ctaDesc: "部署 BRIDGYX 实地商业代表。我们执行您的增长战略，锁定核心分销渠道，并确立您在当地的永久性市场地位。",
+    btnContactOurDesk: "联系我们的服务台",
+    btnWhyRep: "为何商业代表机制能够行之有效"
   },
   ar: {
     navHome: "مركز الرئيسي",
@@ -1301,6 +1333,10 @@ export const translations: Record<LanguageCode, Record<string, any>> = {
     contactEmailSub: "أرسل ملف تعريف شركتك، والامتثال التنظيمي، والأوقات المفضلة للاجتماع.",
     contactPhoneLabel: "محادثة مباشرة عبر WhatsApp",
     contactPhoneSub: "يمكنك التحدث مباشرة مع أعضاء مجلس الإدارة التنفيذيين لتطوير الأعمال في الهند.",
-    contactHeadquartersLabel: "المقر الإقليمي للهند وآسيا"
+    contactHeadquartersLabel: "المقر الإقليمي للهند وآسيا",
+    ctaTitle: "هل أنت مستعد لتأسيس حضورك التجاري في الهند؟",
+    ctaDesc: "انشر تمثيل BRIDGYX على الأرض. نحن ننفذ استراتيجية النمو الخاصة بك، ونؤمن الموزعين الرئيسيين، ونؤسس حضورك الدائم في السوق.",
+    btnContactOurDesk: "اتصل بمكتبنا",
+    btnWhyRep: "لماذا ينجح التمثيل التجاري"
   }
 };
