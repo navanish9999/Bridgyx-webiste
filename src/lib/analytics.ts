@@ -33,16 +33,21 @@ export function initAnalyticsAndVerification(): void {
     if (!/^G-[A-Z0-9]+$/i.test(id)) return;
 
     window.dataLayer = window.dataLayer || [];
-    window.gtag = function gtag(...args: unknown[]) {
-      window.dataLayer.push(args);
-    };
+    if (typeof window.gtag !== 'function') {
+      window.gtag = function gtag(...args: unknown[]) {
+        window.dataLayer.push(args);
+      };
+      window.gtag('js', new Date());
+    }
 
-    const script = document.createElement('script');
-    script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
-    document.head.appendChild(script);
+    const existingScript = document.querySelector(`script[src*="gtag/js?id=${encodeURIComponent(id)}"]`);
+    if (!existingScript) {
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
+      document.head.appendChild(script);
+    }
 
-    window.gtag('js', new Date());
     window.gtag('config', id, { send_page_view: false });
     gaInitialized = true;
   }
