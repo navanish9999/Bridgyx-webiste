@@ -1,20 +1,25 @@
-// Optional Google Analytics 4 (GA4) & Search Console readiness helpers.
-// Activates only when VITE_GA_MEASUREMENT_ID / VITE_GSC_VERIFICATION are provided at build time.
+// Google Tag Manager (GTM-NJNX3VRD) dataLayer helpers & Search Console verification.
+// GA4 (G-0WLH9Q4FJR) is configured exclusively inside GTM — do NOT inject a separate gtag.js script here.
 
 declare global {
   interface Window {
-    dataLayer: unknown[];
-    gtag?: (...args: unknown[]) => void;
+    dataLayer: Record<string, unknown>[];
   }
 }
 
-const GA_MEASUREMENT_ID = import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined;
 const GSC_VERIFICATION = import.meta.env.VITE_GSC_VERIFICATION as string | undefined;
 
-let gaInitialized = false;
+let hasTrackedInitialLoad = false;
+
+function ensureDataLayer(): void {
+  if (typeof window === 'undefined') return;
+  window.dataLayer = window.dataLayer || [];
+}
 
 export function initAnalyticsAndVerification(): void {
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
+
+  ensureDataLayer();
 
   // Inject Google Search Console verification tag if provided via env var
   if (GSC_VERIFICATION && GSC_VERIFICATION.trim().length > 0) {
@@ -26,47 +31,32 @@ export function initAnalyticsAndVerification(): void {
     }
     tag.setAttribute('content', GSC_VERIFICATION.trim());
   }
-
-  // Initialize GA4 only when a real Measurement ID is supplied
-  if (GA_MEASUREMENT_ID && GA_MEASUREMENT_ID.trim().length > 0 && !gaInitialized) {
-    const id = GA_MEASUREMENT_ID.trim();
-    if (!/^G-[A-Z0-9]+$/i.test(id)) return;
-
-    window.dataLayer = window.dataLayer || [];
-    if (typeof window.gtag !== 'function') {
-      window.gtag = function gtag(...args: unknown[]) {
-        window.dataLayer.push(args);
-      };
-      window.gtag('js', new Date());
-    }
-
-    const existingScript = document.querySelector(`script[src*="gtag/js?id=${encodeURIComponent(id)}"]`);
-    if (!existingScript) {
-      const script = document.createElement('script');
-      script.async = true;
-      script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
-      document.head.appendChild(script);
-    }
-
-    window.gtag('config', id, { send_page_view: false });
-    gaInitialized = true;
-  }
 }
 
 export function trackPageView(path: string, title: string): void {
   if (typeof window === 'undefined') return;
-  if (typeof window.gtag === 'function' && GA_MEASUREMENT_ID) {
-    window.gtag('event', 'page_view', {
-      page_path: path,
-      page_title: title,
-      page_location: window.location.href,
-    });
+  ensureDataLayer();
+
+  // Skip the initial render because GTM's All Pages trigger already fires on page load.
+  if (!hasTrackedInitialLoad) {
+    hasTrackedInitialLoad = true;
+    return;
   }
+
+  window.dataLayer.push({
+    event: 'virtual_page_view',
+    page_path: path,
+    page_title: title,
+    page_location: window.location.href,
+  });
 }
 
 export function trackConversionEvent(eventName: string, params?: Record<string, string>): void {
   if (typeof window === 'undefined') return;
-  if (typeof window.gtag === 'function' && GA_MEASUREMENT_ID) {
-    window.gtag('event', eventName, params || {});
-  }
+  ensureDataLayer();
+
+  window.dataLayer.push({
+    event: eventName,
+    ...(params || {}),
+  });
 }
