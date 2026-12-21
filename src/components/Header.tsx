@@ -1,5 +1,5 @@
 import React from 'react';
-import { Menu, X, ArrowUpRight, MessageSquare, Award } from 'lucide-react';
+import { Menu, X, MessageSquare } from 'lucide-react';
 import Logo from './Logo';
 import { useLanguage } from '../LanguageContext';
 import LanguageSwitcher from './LanguageSwitcher';
@@ -15,11 +15,12 @@ export default function Header({ activeTab, setActiveTab, onContactClick }: Head
   const { t, language } = useLanguage();
 
   const navItems = [
-    { id: 'overview', translationKey: 'navHome' },
-    { id: 'why-representation', translationKey: 'navRep' },
-    { id: 'programs', translationKey: 'navProg' },
-    { id: 'mice', translationKey: 'navMice' },
-    { id: 'faq', translationKey: 'navFaq' }
+    { id: 'overview', path: '/', translationKey: 'navHome' },
+    { id: 'why-representation', path: '/why-representation', translationKey: 'navRep' },
+    { id: 'programs', path: '/programs', translationKey: 'navProg' },
+    { id: 'industries', path: '/industries', translationKey: 'navIndustries' },
+    { id: 'mice', path: '/mice', translationKey: 'navMice' },
+    { id: 'faq', path: '/faq', translationKey: 'navFaq' },
   ];
 
   const handleTabClick = (tabId: string) => {
@@ -29,28 +30,40 @@ export default function Header({ activeTab, setActiveTab, onContactClick }: Head
   };
 
   return (
-    <nav className={`bg-white border-b border-slate-100 sticky top-0 z-50 ${language === 'fr' ? 'nav-lang-long' : ''} ${language === 'es' ? 'nav-es' : ''}`}>
+    <nav
+      aria-label="Primary Navigation"
+      className={`bg-white border-b border-slate-100 sticky top-0 z-50 ${language === 'fr' ? 'nav-lang-long' : ''} ${language === 'es' ? 'nav-es' : ''}`}
+    >
       <div className="max-w-7xl mx-auto px-6">
         <div className={`flex items-center justify-between transition-all duration-300 ${language === 'es' ? 'h-24' : 'h-20'}`}>
-          
-          {/* Logo Brand Representation - matching Page 1/Page 13 serif logo style */}
-          <div 
+          {/* Logo Brand Representation */}
+          <a
+            href="/"
             id="header-logo-container"
             className="flex items-center cursor-pointer group"
-            onClick={() => handleTabClick('overview')}
+            onClick={(e) => {
+              e.preventDefault();
+              handleTabClick('overview');
+            }}
+            aria-label="BRIDGYX Home"
           >
             <Logo variant="dark" size="md" />
-          </div>
+          </a>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-x-8 text-sm font-medium">
+          <div className="hidden lg:flex items-center gap-x-5 xl:gap-x-7 text-sm font-medium">
             {navItems.map((item) => {
               const isActive = activeTab === item.id;
               return (
-                <button
+                <a
                   key={item.id}
-                  onClick={() => handleTabClick(item.id)}
-                  className={`nav-link relative py-2 text-xs uppercase tracking-widest font-semibold transition-colors hover:text-gold-500 cursor-pointer ${
+                  href={item.path}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleTabClick(item.id);
+                  }}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`nav-link relative py-2 text-xs uppercase tracking-widest font-semibold transition-colors hover:text-gold-500 cursor-pointer whitespace-nowrap ${
                     isActive ? 'text-gold-500' : 'text-slate-500'
                   }`}
                   style={language === 'es' ? { whiteSpace: 'pre-line', textAlign: 'center', lineHeight: '1.2' } : {}}
@@ -59,7 +72,7 @@ export default function Header({ activeTab, setActiveTab, onContactClick }: Head
                   {isActive && (
                     <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-gold-500 rounded-full" />
                   )}
-                </button>
+                </a>
               );
             })}
           </div>
@@ -85,6 +98,8 @@ export default function Header({ activeTab, setActiveTab, onContactClick }: Head
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="lg:hidden p-2 text-navy-900 hover:text-gold-500 transition-colors"
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -98,9 +113,14 @@ export default function Header({ activeTab, setActiveTab, onContactClick }: Head
             {navItems.map((item) => {
               const isActive = activeTab === item.id;
               return (
-                <button
+                <a
                   key={item.id}
-                  onClick={() => handleTabClick(item.id)}
+                  href={item.path}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleTabClick(item.id);
+                  }}
+                  aria-current={isActive ? 'page' : undefined}
                   className={`text-left text-xs uppercase tracking-wider font-semibold py-2.5 px-4 rounded-xl transition-colors ${
                     isActive
                       ? 'bg-gold-50 text-gold-600 font-bold'
@@ -109,7 +129,7 @@ export default function Header({ activeTab, setActiveTab, onContactClick }: Head
                   style={language === 'es' ? { whiteSpace: 'pre-line', lineHeight: '1.2' } : {}}
                 >
                   {t(item.translationKey)}
-                </button>
+                </a>
               );
             })}
           </div>

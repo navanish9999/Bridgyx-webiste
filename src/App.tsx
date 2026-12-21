@@ -3,9 +3,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Mail, Phone, MapPin, X, MessageSquare, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import { Mail, Phone, MapPin, X, ShieldCheck, CheckCircle2 } from 'lucide-react';
 import Header from './components/Header';
 import HomeHub from './components/HomeHub';
 import RepresentationMatters from './components/RepresentationMatters';
@@ -15,177 +15,199 @@ import FAQSection from './components/FAQSection';
 import Footer from './components/Footer';
 import PrivacyPolicy from './components/PrivacyPolicy';
 import TermsOfEngagement from './components/TermsOfEngagement';
+import IndustriesHub from './components/IndustriesHub';
+import IndustryLandingPage from './components/IndustryLandingPage';
+import NotFound from './components/NotFound';
 import { useLanguage } from './LanguageContext';
+import { STATIC_ROUTE_SEO, type RouteSeoMeta } from './data/seoConfig';
+import { getIndustryBySlug } from './data/industriesData';
+import { faqItems } from './data/blueprintData';
+import { applyRouteSeo, type FaqSchemaItem } from './lib/seo';
+import { initAnalyticsAndVerification, trackConversionEvent, trackPageView } from './lib/analytics';
+
+const STATIC_ROUTES = [
+  'why-representation',
+  'programs',
+  'industries',
+  'mice',
+  'faq',
+  'privacy-policy',
+  'terms-of-engagement',
+];
+
+function resolveRouteFromPathname(pathname: string): { route: string; openDesk: boolean } {
+  const cleaned = pathname.replace(/^\/+|\/+$/g, '');
+  if (!cleaned) {
+    return { route: 'overview', openDesk: false };
+  }
+  if (cleaned === 'contact') {
+    return { route: 'overview', openDesk: true };
+  }
+  if (STATIC_ROUTES.includes(cleaned)) {
+    return { route: cleaned, openDesk: false };
+  }
+  if (cleaned.startsWith('industries/')) {
+    const slug = cleaned.replace('industries/', '');
+    if (getIndustryBySlug(slug)) {
+      return { route: cleaned, openDesk: false };
+    }
+  }
+  return { route: 'not-found', openDesk: false };
+}
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<string>('overview');
   const [directDeskOpen, setDirectDeskOpen] = useState<boolean>(false);
   const { t, language } = useLanguage();
 
+  // Initialize optional GA4 & GSC verification once on mount
+  useEffect(() => {
+    initAnalyticsAndVerification();
+  }, []);
+
   // Dynamic Routing Logic & Initial URL Pathname Sync
   useEffect(() => {
     const handleLocationChange = () => {
-      const path = window.location.pathname.replace(/^\/|\/$/g, '');
-      if (['why-representation', 'programs', 'mice', 'faq', 'privacy-policy', 'terms-of-engagement'].includes(path)) {
-        setActiveTab(path);
-        setDirectDeskOpen(false);
-      } else if (path === 'contact') {
-        setActiveTab('overview');
-        setDirectDeskOpen(true);
-      } else {
-        setActiveTab('overview');
-        setDirectDeskOpen(false);
-      }
+      const resolved = resolveRouteFromPathname(window.location.pathname);
+      setActiveTab(resolved.route);
+      setDirectDeskOpen(resolved.openDesk);
     };
 
-    // Initial sync
     handleLocationChange();
-
-    // Listen for back/forward navigation
     window.addEventListener('popstate', handleLocationChange);
     return () => window.removeEventListener('popstate', handleLocationChange);
   }, []);
 
-  // Update document title, descriptions, canonical links dynamically
+  // Dynamic SEO metadata, canonical, OG/Twitter, JSON-LD, and GA4 SPA page_view tracking
   useEffect(() => {
-    let pathSuffix = '';
-    let pageTitle = 'BRIDGYX | Global Business Development Firm';
-    let pageDesc = 'BRIDGYX is a premier global business development and market representation firm, acting as your trusted growth partner in India.';
+    let meta: RouteSeoMeta;
+    let routeFaqs: FaqSchemaItem[] | undefined;
 
     if (directDeskOpen) {
-      pathSuffix = 'contact';
-      pageTitle = 'Contact BRIDGYX | Global Business Development Firm';
-      pageDesc = 'Get in touch with the direct representation desk of BRIDGYX for global growth, market representation, and business partnership in India.';
+      meta = STATIC_ROUTE_SEO.contact;
+    } else if (activeTab.startsWith('industries/')) {
+      const slug = activeTab.replace('industries/', '');
+      const industry = getIndustryBySlug(slug);
+      if (industry) {
+        meta = {
+          title: industry.seoTitle,
+          description: industry.metaDescription,
+          keywords: industry.keywords,
+          path: industry.path,
+          breadcrumbs: [
+            { name: 'Home', path: '/' },
+            { name: 'Industries', path: '/industries' },
+            { name: industry.shortTitle, path: industry.path },
+          ],
+          serviceName: `${industry.shortTitle} India Market Entry`,
+          serviceDescription: industry.subtitle,
+          serviceType: 'India Market Entry Consulting',
+        };
+        routeFaqs = industry.faqs;
+      } else {
+        meta = STATIC_ROUTE_SEO['not-found'];
+      }
     } else {
-      switch (activeTab) {
-        case 'overview':
-          pathSuffix = '';
-          pageTitle = 'BRIDGYX | Global Business Development Firm';
-          break;
-        case 'why-representation':
-          pathSuffix = 'why-representation';
-          pageTitle = 'Market Representation | BRIDGYX';
-          pageDesc = 'Discover why local representation matters. BRIDGYX acts as your local growth partner to expand your brand presence and market share in India.';
-          break;
-        case 'programs':
-          pathSuffix = 'programs';
-          pageTitle = 'Growth Programs | BRIDGYX';
-          pageDesc = 'Accelerate your brand in India with curated client growth programs, strategic localized positioning, and business development campaigns.';
-          break;
-        case 'mice':
-          pathSuffix = 'mice';
-          pageTitle = 'MICE Ecosystem | BRIDGYX';
-          pageDesc = 'Optimize your meetings, incentives, conferences, exhibitions, and corporate events with the robust MICE Ecosystem from BRIDGYX.';
-          break;
-        case 'faq':
-          pathSuffix = 'faq';
-          pageTitle = 'FAQ | BRIDGYX';
-          pageDesc = 'Frequently asked questions about our global business development model, market representation services, and India market expansion strategies.';
-          break;
-        case 'privacy-policy':
-          pathSuffix = 'privacy-policy';
-          pageTitle = 'Privacy Policy | BRIDGYX';
-          pageDesc = 'Review the corporate privacy policies, data security, and confidentiality commitment of BRIDGYX.';
-          break;
-        case 'terms-of-engagement':
-          pathSuffix = 'terms-of-engagement';
-          pageTitle = 'Terms of Engagement | BRIDGYX';
-          pageDesc = 'Review the operational and legal guidelines governing BRIDGYX market representation services.';
-          break;
+      meta = STATIC_ROUTE_SEO[activeTab] || STATIC_ROUTE_SEO['not-found'];
+      if (activeTab === 'faq') {
+        routeFaqs = faqItems.map((item) => ({
+          question: item.question,
+          answer: item.answer,
+        }));
       }
     }
 
-    // Update document title
-    document.title = pageTitle;
-
-    // Update meta description
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-      metaDesc.setAttribute('content', pageDesc);
-    }
-
-    // Update canonical link
-    const canonicalUrl = `https://www.bridgyx.in/${pathSuffix}`;
-    let canonicalLink = document.querySelector('link[rel="canonical"]');
-    if (canonicalLink) {
-      canonicalLink.setAttribute('href', canonicalUrl);
-    } else {
-      const link = document.createElement('link');
-      link.rel = 'canonical';
-      link.href = canonicalUrl;
-      document.head.appendChild(link);
-    }
-
-    // Update Open Graph tags
-    const ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) ogUrl.setAttribute('content', canonicalUrl);
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', pageTitle);
-    const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', pageDesc);
-
-    // Update Twitter tags
-    const twitterUrl = document.querySelector('meta[property="twitter:url"]');
-    if (twitterUrl) twitterUrl.setAttribute('content', canonicalUrl);
-    const twitterTitle = document.querySelector('meta[property="twitter:title"]');
-    if (twitterTitle) twitterTitle.setAttribute('content', pageTitle);
-    const twitterDesc = document.querySelector('meta[property="twitter:description"]');
-    if (twitterDesc) twitterDesc.setAttribute('content', pageDesc);
+    applyRouteSeo(meta, routeFaqs);
+    trackPageView(meta.path, meta.title);
   }, [activeTab, directDeskOpen]);
 
   // Safe navigation helpers
-  const handleTabChange = (tabId: string) => {
-    if (tabId === 'contact') {
-      handleContactOpen();
-      return;
-    }
-    setActiveTab(tabId);
-    setDirectDeskOpen(false);
-    const newPath = tabId === 'overview' ? '/' : `/${tabId}`;
-    if (window.location.pathname !== newPath) {
-      window.history.pushState(null, '', newPath);
-    }
-  };
-
-  const handleContactOpen = () => {
+  const handleContactOpen = useCallback(() => {
     setDirectDeskOpen(true);
+    trackConversionEvent('open_contact_desk', { source_route: activeTab });
     if (window.location.pathname !== '/contact') {
       window.history.pushState(null, '', '/contact');
     }
-  };
+  }, [activeTab]);
 
-  const handleContactClose = () => {
+  const handleTabChange = useCallback(
+    (tabId: string) => {
+      if (tabId === 'contact') {
+        handleContactOpen();
+        return;
+      }
+      const normalized = tabId.replace(/^\/+|\/+$/g, '') || 'overview';
+      setActiveTab(normalized);
+      setDirectDeskOpen(false);
+      const newPath = normalized === 'overview' ? '/' : `/${normalized}`;
+      if (window.location.pathname !== newPath) {
+        window.history.pushState(null, '', newPath);
+      }
+    },
+    [handleContactOpen]
+  );
+
+  const handleContactClose = useCallback(() => {
     setDirectDeskOpen(false);
-    const prevPath = activeTab === 'overview' ? '/' : `/${activeTab}`;
-    if (window.location.pathname !== prevPath) {
+    const prevPath =
+      activeTab === 'overview'
+        ? '/'
+        : activeTab === 'not-found'
+        ? window.location.pathname
+        : `/${activeTab}`;
+    if (window.location.pathname === '/contact') {
+      window.history.pushState(null, '', activeTab === 'overview' ? '/' : `/${activeTab}`);
+    } else if (prevPath && window.location.pathname !== prevPath) {
       window.history.pushState(null, '', prevPath);
     }
-  };
+  }, [activeTab]);
 
   // Esc keyboard handler for modal close
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
+      if (e.key === 'Escape' && directDeskOpen) {
         handleContactClose();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [activeTab]);
+  }, [directDeskOpen, handleContactClose]);
 
   const renderActiveView = () => {
+    if (activeTab.startsWith('industries/')) {
+      const slug = activeTab.replace('industries/', '');
+      const industry = getIndustryBySlug(slug);
+      if (industry) {
+        return (
+          <IndustryLandingPage
+            industry={industry}
+            onNavigate={handleTabChange}
+            onContactClick={handleContactOpen}
+          />
+        );
+      }
+      return <NotFound onNavigate={handleTabChange} onContactClick={handleContactOpen} />;
+    }
+
     switch (activeTab) {
       case 'overview':
         return (
-          <HomeHub 
-            onLearnMore={handleTabChange} 
-            onContactClick={handleContactOpen} 
+          <HomeHub
+            onLearnMore={handleTabChange}
+            onContactClick={handleContactOpen}
           />
         );
       case 'why-representation':
         return <RepresentationMatters onContactClick={handleContactOpen} />;
       case 'programs':
         return <GrowthPrograms onContactClick={handleContactOpen} />;
+      case 'industries':
+        return (
+          <IndustriesHub
+            onNavigate={handleTabChange}
+            onContactClick={handleContactOpen}
+          />
+        );
       case 'mice':
         return <MiceEcosystem onContactClick={handleContactOpen} />;
       case 'faq':
@@ -194,25 +216,22 @@ export default function App() {
         return <PrivacyPolicy />;
       case 'terms-of-engagement':
         return <TermsOfEngagement />;
+      case 'not-found':
       default:
-        return (
-          <HomeHub 
-            onLearnMore={handleTabChange} 
-            onContactClick={handleContactOpen} 
-          />
-        );
+        return <NotFound onNavigate={handleTabChange} onContactClick={handleContactOpen} />;
     }
   };
 
+  const navActiveTab = activeTab.startsWith('industries/') ? 'industries' : activeTab;
+
   return (
     <div className="bg-white min-h-screen text-slate-700 font-sans flex flex-col justify-between selection:bg-gold-100 selection:text-gold-900">
-      
       <div>
         {/* Navigation Header */}
-        <Header 
-          activeTab={activeTab} 
-          setActiveTab={handleTabChange} 
-          onContactClick={handleContactOpen} 
+        <Header
+          activeTab={navActiveTab}
+          setActiveTab={handleTabChange}
+          onContactClick={handleContactOpen}
         />
 
         {/* Dynamic Interactive Tab View Container */}
@@ -237,9 +256,12 @@ export default function App() {
       {/* Direct Representation Desk Info Overlay (Purely Info, NO INPUT FORMS!) */}
       <AnimatePresence>
         {directDeskOpen && (
-          <div 
+          <div
             className="fixed inset-0 bg-navy-950/60 backdrop-blur-md z-[100] flex items-center justify-center p-4"
             onClick={handleContactClose}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="contact-desk-heading"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 15 }}
@@ -249,15 +271,13 @@ export default function App() {
               onClick={(e) => e.stopPropagation()}
               className="bg-white w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden border border-slate-100 text-left relative"
             >
-              {/* Header block with Page 12 response commitment quote */}
               <div className="px-8 pt-8 pb-6 bg-navy-900 text-white relative">
-                {/* Background flare */}
                 <div className="absolute top-0 right-0 w-32 h-32 bg-gold-500/10 rounded-full blur-2xl"></div>
-                
-                <button 
+
+                <button
                   onClick={handleContactClose}
                   className="absolute top-6 right-6 p-2 rounded-full bg-white/5 hover:bg-white/10 text-white/70 hover:text-white transition-colors cursor-pointer"
-                  title="Close panel"
+                  aria-label="Close contact panel"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -266,17 +286,18 @@ export default function App() {
                   <ShieldCheck className="w-4.5 h-4.5" />
                   <span className="text-[10px] font-bold tracking-[2.5px] uppercase">{t('footDesk')}</span>
                 </div>
-                <h3 className="font-serif text-3xl font-bold tracking-tight">{t('contactTitle')}</h3>
+                <h2 id="contact-desk-heading" className="font-serif text-3xl font-bold tracking-tight">
+                  {t('contactTitle')}
+                </h2>
                 <p className="text-slate-400 text-xs font-light mt-2 leading-relaxed">
                   {t('contactDesc')}
                 </p>
               </div>
 
-              {/* Direct channels */}
               <div className="p-8 space-y-6">
-                
-                <a 
-                  href="mailto:business@bridgyx.in" 
+                <a
+                  href="mailto:business@bridgyx.in"
+                  onClick={() => trackConversionEvent('click_email', { email: 'business@bridgyx.in' })}
                   className="flex items-start gap-x-4 p-4 rounded-2xl bg-slate-50 border border-slate-100 hover:border-gold-500/40 hover:bg-gold-50/20 transition-all group cursor-pointer"
                 >
                   <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center border border-slate-200/60 shadow-xs text-gold-500 group-hover:bg-gold-500 group-hover:text-white transition-all">
@@ -291,10 +312,11 @@ export default function App() {
                   </div>
                 </a>
 
-                <a 
-                  href="https://wa.me/917676582149" 
-                  target="_blank" 
+                <a
+                  href="https://wa.me/917676582149"
+                  target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackConversionEvent('click_whatsapp', { phone: '+917676582149' })}
                   className="flex items-start gap-x-4 p-4 rounded-2xl bg-slate-50 border border-slate-100 hover:border-gold-500/40 hover:bg-gold-50/20 transition-all group cursor-pointer"
                 >
                   <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center border border-slate-200/60 shadow-xs text-gold-500 group-hover:bg-gold-500 group-hover:text-white transition-all">
@@ -316,12 +338,11 @@ export default function App() {
                   <div>
                     <span className="text-[10px] font-bold text-slate-400 tracking-wider uppercase block">{t('contactHeadquartersLabel')}</span>
                     <p className="text-[11px] text-slate-700 mt-0.5 font-light leading-relaxed">
-                      0407, Godrej Ananda, KIADB, Gummanahalli, Bagaluru, Karnataka 562149
+                      0407, Godrej Ananda, KIADB, Gummanahalli, Bagaluru, Bengaluru, Karnataka 562149
                     </p>
                   </div>
                 </div>
 
-                {/* Footnote matching Page 12 response commitment */}
                 <div className="pt-4 border-t border-slate-100 flex items-center gap-x-2 text-[10.5px] text-slate-500 justify-center">
                   <CheckCircle2 className="w-4 h-4 text-gold-500" />
                   <span className="font-serif italic text-gold-800">
@@ -336,14 +357,11 @@ export default function App() {
                      '"We respond within one business day."'}
                   </span>
                 </div>
-
               </div>
-
             </motion.div>
           </div>
         )}
       </AnimatePresence>
-
     </div>
   );
 }

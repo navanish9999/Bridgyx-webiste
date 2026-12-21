@@ -442,9 +442,9 @@ export default function FAQSection({ onContactClick }: FAQSectionProps) {
                     onClick={() => toggleAccordion(item.id)}
                     className="w-full py-5 px-6 flex items-center justify-between text-left gap-x-4 cursor-pointer"
                   >
-                    <span className="font-sans font-bold text-navy-900 text-sm md:text-base pr-4">
+                    <h2 className="font-sans font-bold text-navy-900 text-sm md:text-base pr-4">
                       {item.question}
-                    </span>
+                    </h2>
                     <span className={`flex-shrink-0 text-slate-400 ${language === 'ar' ? 'mr-auto ml-0' : 'ml-auto mr-0'}`}>
                       {isOpen ? <ChevronDown className="w-5 h-5 text-gold-500 rotate-180 transition-transform duration-200" /> : <ChevronDown className="w-5 h-5 transition-transform duration-200" />}
                     </span>
@@ -485,7 +485,7 @@ export default function FAQSection({ onContactClick }: FAQSectionProps) {
                language === 'ru' ? 'ПРЯМАЯ ПОМОЩЬ' :
                'DIRECT ASSISTANCE'}
             </span>
-            <h3 className="font-serif text-xl font-bold text-white mb-3">
+            <h2 className="font-serif text-xl font-bold text-white mb-3">
               {language === 'ko' ? '여전히 궁금한 점이 있으십니까?' :
                language === 'ja' ? 'その他のご質問がありますか？' :
                language === 'zh' ? '还有其他疑问吗？' :
@@ -495,7 +495,7 @@ export default function FAQSection({ onContactClick }: FAQSectionProps) {
                language === 'de' ? 'Haben Sie noch Fragen?' :
                language === 'ru' ? 'Остались вопросы?' :
                'Still have questions?'}
-            </h3>
+            </h2>
             <p className="text-slate-400 text-xs font-light leading-relaxed mb-6">
               {language === 'ko' ? '당사의 글로벌 사업 개발 전문가들이 준비되어 있습니다. 귀사의 인도 진출 비즈니스 전략 검토를 위해 대표 담당 데스크에 직접 문의해 주시기 바랍니다.' :
                language === 'ja' ? '当社のエグゼクティブ実務メンバーがサポートいたします。貴社のインド進出戦略について、まずはお気軽にご相談ください。' :

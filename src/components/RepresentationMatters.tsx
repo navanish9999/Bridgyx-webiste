@@ -471,16 +471,16 @@ export default function RepresentationMatters({ onContactClick }: Representation
           <div className="bg-slate-50 rounded-2xl p-8 border border-slate-200/60 text-left">
             <div className="flex items-center gap-x-3 text-red-600 mb-6">
               <AlertTriangle className="w-5 h-5 flex-shrink-0" />
-              <h3 className="font-sans font-bold text-lg text-navy-900 uppercase tracking-wider">{t('tradTitle')}</h3>
+              <h2 className="font-sans font-bold text-lg text-navy-900 uppercase tracking-wider">{t('tradTitle')}</h2>
             </div>
             
             <div className="space-y-6">
               {traditionalProblems.map((prob) => (
                 <div key={prob.id} className="border-b border-slate-200/60 pb-5 last:border-0 last:pb-0">
-                  <h4 className="font-sans font-bold text-navy-900 text-sm flex items-center gap-x-2">
+                  <h3 className="font-sans font-bold text-navy-900 text-sm flex items-center gap-x-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-red-400"></span>
                     {prob.title}
-                  </h4>
+                  </h3>
                   <p className="text-xs text-slate-500 leading-relaxed font-light mt-1.5">
                     {prob.desc}
                   </p>
@@ -495,16 +495,16 @@ export default function RepresentationMatters({ onContactClick }: Representation
             
             <div className="flex items-center gap-x-3 text-gold-500 mb-6">
               <CheckCircle className="w-5 h-5 flex-shrink-0" />
-              <h3 className="font-sans font-bold text-lg uppercase tracking-wider">{t('bridTitle')}</h3>
+              <h2 className="font-sans font-bold text-lg uppercase tracking-wider">{t('bridTitle')}</h2>
             </div>
 
             <div className="space-y-6">
               {representationPillars.map((pillar) => (
                 <div key={pillar.id} className="border-b border-slate-800 pb-5 last:border-0 last:pb-0">
-                  <h4 className="font-sans font-bold text-gold-500 text-sm flex items-center gap-x-2">
+                  <h3 className="font-sans font-bold text-gold-500 text-sm flex items-center gap-x-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-gold-500"></span>
                     {pillar.title}
-                  </h4>
+                  </h3>
                   <p className="text-xs text-slate-400 leading-relaxed font-light mt-1.5">
                     {pillar.desc}
                   </p>
@@ -518,7 +518,7 @@ export default function RepresentationMatters({ onContactClick }: Representation
         {/* SECTION 2: THE BRIDGYX DIAGRAM */}
         <div className="bg-slate-50 rounded-2xl p-8 border border-slate-100 text-center mb-20">
           <span className="uppercase tracking-[2px] text-[9px] font-bold text-slate-400">{t('flowLabel')}</span>
-          <h3 className="font-serif text-xl text-navy-900 mt-2 mb-8">{t('flowTitle')}</h3>
+          <h2 className="font-serif text-xl text-navy-900 mt-2 mb-8">{t('flowTitle')}</h2>
           
           <div className="flex flex-col md:flex-row items-center justify-center gap-y-6 md:gap-x-12 max-w-3xl mx-auto">
             {/* Client */}

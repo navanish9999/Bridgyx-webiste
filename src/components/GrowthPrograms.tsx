@@ -491,9 +491,9 @@ export default function GrowthPrograms({ onContactClick }: GrowthProgramsProps) 
             <span id="prog-comparison-header" className="uppercase tracking-[2px] text-[9px] font-bold text-slate-400 block mb-1">
               {getExtraTranslation(language, 'progCompHeader')}
             </span>
-            <h3 id="prog-comparison-title" className="font-serif text-xl text-navy-900 mb-8">
+            <h2 id="prog-comparison-title" className="font-serif text-xl text-navy-900 mb-8">
               {getExtraTranslation(language, 'progCompTitle')}
-            </h3>
+            </h2>
             
             <table className="w-full text-xs">
               <thead>

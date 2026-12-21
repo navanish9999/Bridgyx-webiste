@@ -13,11 +13,12 @@ export default function Footer({ onTabClick }: FooterProps) {
 
   // Localized navigation items
   const quickLinks = [
-    { id: 'overview', label: t('navHome') },
-    { id: 'why-representation', label: t('pillarsTitle') },
-    { id: 'programs', label: t('progTitle') },
-    { id: 'mice', label: t('miceTitle') },
-    { id: 'faq', label: t('faqTitle') }
+    { id: 'overview', path: '/', label: t('navHome') },
+    { id: 'why-representation', path: '/why-representation', label: t('pillarsTitle') },
+    { id: 'programs', path: '/programs', label: t('progTitle') },
+    { id: 'industries', path: '/industries', label: t('navIndustries') },
+    { id: 'mice', path: '/mice', label: t('miceTitle') },
+    { id: 'faq', path: '/faq', label: t('faqTitle') }
   ];
 
   return (
@@ -117,9 +118,11 @@ export default function Footer({ onTabClick }: FooterProps) {
             </span>
             <div className="flex flex-col gap-y-2.5 text-xs">
               {quickLinks.map((item) => (
-                <button
+                <a
                   key={item.id}
-                  onClick={() => {
+                  href={item.path}
+                  onClick={(e) => {
+                    e.preventDefault();
                     onTabClick(item.id);
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
@@ -127,7 +130,7 @@ export default function Footer({ onTabClick }: FooterProps) {
                   style={{ whiteSpace: 'pre-line' }}
                 >
                   {item.label.replace('\n', ' ')}
-                </button>
+                </a>
               ))}
             </div>
           </div>
@@ -188,7 +191,15 @@ export default function Footer({ onTabClick }: FooterProps) {
             {t('footCopyright').replace('2026', String(currentYear))}
           </div>
           <div className="flex gap-x-6">
-            <span className="hover:text-gold-500 transition-colors cursor-pointer" onClick={() => onTabClick('privacy-policy')}>
+            <a
+              href="/privacy-policy"
+              className="hover:text-gold-500 transition-colors cursor-pointer"
+              onClick={(e) => {
+                e.preventDefault();
+                onTabClick('privacy-policy');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+            >
               {language === 'ko' ? '개인정보 처리방침' :
                language === 'ja' ? 'プライバシーポリシー' :
                language === 'zh' ? '隐私政策' :
@@ -198,8 +209,16 @@ export default function Footer({ onTabClick }: FooterProps) {
                language === 'de' ? 'Datenschutzerklärung' :
                language === 'ru' ? 'Политика конфиденциальности' :
                'Privacy Policy'}
-            </span>
-            <span className="hover:text-gold-500 transition-colors cursor-pointer" onClick={() => onTabClick('terms-of-engagement')}>
+            </a>
+            <a
+              href="/terms-of-engagement"
+              className="hover:text-gold-500 transition-colors cursor-pointer"
+              onClick={(e) => {
+                e.preventDefault();
+                onTabClick('terms-of-engagement');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+            >
               {language === 'ko' ? '이용 약관' :
                language === 'ja' ? '利用規約' :
                language === 'zh' ? '服务条款' :
@@ -209,8 +228,15 @@ export default function Footer({ onTabClick }: FooterProps) {
                language === 'de' ? 'Nutzungsbedingungen' :
                language === 'ru' ? 'Условия обслуживания' :
                'Terms of Engagement'}
-            </span>
-            <span className="hover:text-gold-500 transition-colors cursor-pointer" onClick={() => onTabClick('contact')}>
+            </a>
+            <a
+              href="/contact"
+              className="hover:text-gold-500 transition-colors cursor-pointer"
+              onClick={(e) => {
+                e.preventDefault();
+                onTabClick('contact');
+              }}
+            >
               {language === 'ko' ? '문의하기' :
                language === 'ja' ? 'お問い合わせ' :
                language === 'zh' ? '联系我们' :
@@ -220,7 +246,7 @@ export default function Footer({ onTabClick }: FooterProps) {
                language === 'de' ? 'Kontakt' :
                language === 'ru' ? 'Контакты' :
                'Contact'}
-            </span>
+            </a>
           </div>
           <div className="flex items-center gap-x-2 text-[10px] font-mono tracking-widest text-gold-500/60">
             <span>

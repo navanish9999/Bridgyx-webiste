@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { ArrowRight, ShieldCheck, Cpu, Sparkles, Building2, TrendingUp, Handshake, Briefcase, BarChart3, Zap } from 'lucide-react';
 import NetworkGlobe from './NetworkGlobe';
 import { initiatives } from '../data/blueprintData';
+import { PRIMARY_INDUSTRIES } from '../data/industriesData';
 import { useLanguage } from '../LanguageContext';
 
 interface HomeHubProps {
@@ -278,12 +279,17 @@ export default function HomeHub({ onLearnMore, onContactClick }: HomeHubProps) {
                   <span>{t('btnStartConversation')}</span>
                   <ArrowRight className="w-4 h-4 text-gold-500" />
                 </button>
-                <button
-                  onClick={() => onLearnMore('programs')}
+                <a
+                  href="/programs"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onLearnMore('programs');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
                   className="px-8 py-4 border border-navy-900/30 hover:bg-slate-50 text-navy-900 text-sm font-semibold rounded-2xl transition-all flex items-center justify-center cursor-pointer"
                 >
                   <span>{t('btnExplorePrograms')}</span>
-                </button>
+                </a>
               </div>
 
               {/* Quick Trust Line */}
@@ -507,6 +513,68 @@ export default function HomeHub({ onLearnMore, onContactClick }: HomeHubProps) {
         </div>
       </section>
 
+      {/* SECTION 6: INDUSTRIES WE SERVE (INTERNAL LINKING HUB) */}
+      <section className="py-16 md:py-20 bg-white border-t border-slate-100" aria-labelledby="home-industries-heading">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-y-4">
+            <div className="text-left">
+              <span className="uppercase tracking-[2.5px] text-[10px] font-bold text-gold-500">
+                INDIA MARKET ENTRY BY SECTOR
+              </span>
+              <h2 id="home-industries-heading" className="heading-serif text-3xl md:text-4xl text-navy-900 mt-2 leading-tight">
+                Priority Industries We Represent
+              </h2>
+              <p className="text-slate-500 text-sm mt-2 font-light max-w-xl">
+                Explore dedicated India distributor identification, importer outreach, and market-entry strategies across core international B2B sectors.
+              </p>
+            </div>
+            <a
+              href="/industries"
+              onClick={(e) => {
+                e.preventDefault();
+                onLearnMore('industries');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="px-5 py-2.5 border border-slate-200 hover:border-navy-900 rounded-xl text-xs font-semibold uppercase tracking-wider text-navy-900 transition-colors flex items-center gap-x-2 cursor-pointer self-start md:self-auto"
+            >
+              <span>View All Industries</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 text-left">
+            {PRIMARY_INDUSTRIES.map((industry) => (
+              <a
+                key={industry.slug}
+                href={industry.path}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onLearnMore(industry.path.slice(1));
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="group bg-slate-50 hover:bg-white border border-slate-100 hover:border-gold-500/50 rounded-2xl p-6 transition-all duration-300 flex flex-col justify-between"
+              >
+                <div>
+                  <span className="text-[9px] font-bold uppercase tracking-[2px] text-gold-600 block mb-2">
+                    {industry.badge}
+                  </span>
+                  <h3 className="font-serif text-lg font-bold text-navy-900 group-hover:text-gold-700 transition-colors">
+                    {industry.shortTitle}
+                  </h3>
+                  <p className="text-xs text-slate-500 font-light mt-2 leading-relaxed">
+                    {industry.subtitle}
+                  </p>
+                </div>
+                <div className="mt-4 pt-3 border-t border-slate-200/60 flex items-center justify-between text-[11px] font-semibold text-navy-900">
+                  <span>India Market Entry Guide</span>
+                  <ArrowRight className="w-3.5 h-3.5 text-gold-500 group-hover:translate-x-1 transition-transform" />
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* SECTION 7: CALL TO ACTION */}
       <section className="bg-slate-50 py-16 md:py-20 border-t border-slate-100">
         <div className="max-w-4xl mx-auto px-6 text-center">
@@ -524,12 +592,17 @@ export default function HomeHub({ onLearnMore, onContactClick }: HomeHubProps) {
               <Zap className="w-4 h-4 text-gold-500" />
               <span>{t('btnContactOurDesk')}</span>
             </button>
-            <button
-              onClick={() => onLearnMore('why-representation')}
-              className="w-full sm:w-auto px-8 py-3.5 bg-white border border-slate-200 hover:border-navy-900 text-slate-700 text-xs tracking-widest uppercase font-bold rounded-xl transition-all cursor-pointer"
+            <a
+              href="/why-representation"
+              onClick={(e) => {
+                e.preventDefault();
+                onLearnMore('why-representation');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="w-full sm:w-auto px-8 py-3.5 bg-white border border-slate-200 hover:border-navy-900 text-slate-700 text-xs tracking-widest uppercase font-bold rounded-xl transition-all cursor-pointer inline-flex items-center justify-center"
             >
               <span>{t('btnWhyRep')}</span>
-            </button>
+            </a>
           </div>
         </div>
       </section>

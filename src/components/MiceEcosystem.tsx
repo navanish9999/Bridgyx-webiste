@@ -635,7 +635,7 @@ export default function MiceEcosystem({ onContactClick }: MiceEcosystemProps) {
                   </div>
 
                   <div className="mt-4">
-                    <h3 className="font-serif text-lg font-bold leading-tight">{cat.title}</h3>
+                    <div className="font-serif text-lg font-bold leading-tight">{cat.title}</div>
                     <p className={`text-[10.5px] font-light mt-1 leading-snug ${isActive ? 'text-slate-300' : 'text-slate-500'}`}>
                       {cat.subtitle}
                     </p>
@@ -658,7 +658,7 @@ export default function MiceEcosystem({ onContactClick }: MiceEcosystemProps) {
                 <div className="flex items-center justify-between border-b border-slate-200 pb-4 mb-6">
                   <div>
                     <span className="font-mono text-xs font-bold text-gold-500 uppercase tracking-widest">{t('miceElem')}</span>
-                    <h3 className="font-serif text-2xl font-bold text-navy-900 mt-1">{currentCategoryData.title}</h3>
+                    <h2 className="font-serif text-2xl font-bold text-navy-900 mt-1">{currentCategoryData.title}</h2>
                   </div>
                   <span className="px-2 py-0.5 bg-navy-900 text-white text-[9px] font-mono tracking-widest rounded uppercase">
                     {currentCategoryData.subtitle}
@@ -758,7 +758,7 @@ export default function MiceEcosystem({ onContactClick }: MiceEcosystemProps) {
                      language === 'ar' ? `المرحلة ${step.num}` :
                      `STAGE ${step.num}`}
                   </span>
-                  <h4 className="font-sans font-bold text-white text-sm mt-4 mb-2">{step.title}</h4>
+                  <h3 className="font-sans font-bold text-white text-sm mt-4 mb-2">{step.title}</h3>
                   <p className="text-[11px] text-slate-400 leading-relaxed font-light">{step.desc}</p>
                 </div>
               </div>
@@ -778,7 +778,7 @@ export default function MiceEcosystem({ onContactClick }: MiceEcosystemProps) {
                language === 'ar' ? 'القطاعات الرئيسية المغطاة' :
                'TARGET COHORTS'}
             </span>
-            <h3 className="font-serif text-xl text-navy-900 mb-6">{t('miceScope')}</h3>
+            <h2 className="font-serif text-xl text-navy-900 mb-6">{t('miceScope')}</h2>
             
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               {industries.map((ind, i) => (
@@ -801,13 +801,13 @@ export default function MiceEcosystem({ onContactClick }: MiceEcosystemProps) {
                language === 'ar' ? 'قنوات المشترين العالمية' :
                'GLOBAL REACH'}
             </span>
-            <h3 className="font-serif text-xl text-navy-900 mb-6">{t('miceCountryLabel')}</h3>
+            <h2 className="font-serif text-xl text-navy-900 mb-6">{t('miceCountryLabel')}</h2>
             
             <div className="space-y-4">
               {countries.map((country, i) => (
                 <div key={i} className="bg-white rounded-xl p-4 border border-slate-200/50 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-xs">
                   <div>
-                    <h4 className="font-sans font-bold text-xs text-navy-900">{country.name}</h4>
+                    <h3 className="font-sans font-bold text-xs text-navy-900">{country.name}</h3>
                     <p className="text-[11px] text-slate-500 font-light mt-0.5">{country.desc}</p>
                   </div>
                   <span className="px-2 py-0.5 bg-gold-50 text-gold-700 text-[9px] font-mono tracking-wider font-bold rounded uppercase self-start sm:self-auto flex-shrink-0">

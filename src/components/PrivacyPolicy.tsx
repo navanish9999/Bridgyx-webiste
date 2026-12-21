@@ -28,21 +28,21 @@ export default function PrivacyPolicy() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
             <div className="p-5 bg-slate-50 rounded-2xl border border-slate-100 flex flex-col gap-y-3">
               <Lock className="w-5 h-5 text-gold-500" />
-              <h3 className="font-serif text-base text-navy-900 font-bold">Strict NDA Integration</h3>
+              <div className="font-serif text-base text-navy-900 font-bold">Strict NDA Integration</div>
               <p className="text-xs text-slate-500 font-light leading-normal">
                 All client portfolios, pricing structures, and product formulations are protected under immediate Non-Disclosure Agreements.
               </p>
             </div>
             <div className="p-5 bg-slate-50 rounded-2xl border border-slate-100 flex flex-col gap-y-3">
               <Shield className="w-5 h-5 text-gold-500" />
-              <h3 className="font-serif text-base text-navy-900 font-bold">Regulatory Compliant</h3>
+              <div className="font-serif text-base text-navy-900 font-bold">Regulatory Compliant</div>
               <p className="text-xs text-slate-500 font-light leading-normal">
                 We execute all commercial development activities in full alignment with local regulatory and security standards in India.
               </p>
             </div>
             <div className="p-5 bg-slate-50 rounded-2xl border border-slate-100 flex flex-col gap-y-3">
               <Eye className="w-5 h-5 text-gold-500" />
-              <h3 className="font-serif text-base text-navy-900 font-bold">Zero-Exposure Policy</h3>
+              <div className="font-serif text-base text-navy-900 font-bold">Zero-Exposure Policy</div>
               <p className="text-xs text-slate-500 font-light leading-normal">
                 Your proprietary trade secrets and corporate intellectual assets are never shared with unauthorized market distributors or buyers.
               </p>

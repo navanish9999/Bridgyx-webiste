@@ -28,21 +28,21 @@ export default function TermsOfEngagement() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
             <div className="p-5 bg-slate-50 rounded-2xl border border-slate-100 flex flex-col gap-y-3">
               <Clock className="w-5 h-5 text-gold-500" />
-              <h3 className="font-serif text-base text-navy-900 font-bold">12-Month Cycles</h3>
+              <div className="font-serif text-base text-navy-900 font-bold">12-Month Cycles</div>
               <p className="text-xs text-slate-500 font-light leading-normal">
                 Strategic campaigns require a structured, 12-month horizon to establish brand trust and lock in recurring distributors.
               </p>
             </div>
             <div className="p-5 bg-slate-50 rounded-2xl border border-slate-100 flex flex-col gap-y-3">
               <CheckCircle className="w-5 h-5 text-gold-500" />
-              <h3 className="font-serif text-base text-navy-900 font-bold">Execution Guarantee</h3>
+              <div className="font-serif text-base text-navy-900 font-bold">Execution Guarantee</div>
               <p className="text-xs text-slate-500 font-light leading-normal">
                 We define measurable commercial outcomes, monthly progress logs, and complete dedicated executive deployment.
               </p>
             </div>
             <div className="p-5 bg-slate-50 rounded-2xl border border-slate-100 flex flex-col gap-y-3">
               <Scale className="w-5 h-5 text-gold-500" />
-              <h3 className="font-serif text-base text-navy-900 font-bold">Absolute Compliance</h3>
+              <div className="font-serif text-base text-navy-900 font-bold">Absolute Compliance</div>
               <p className="text-xs text-slate-500 font-light leading-normal">
                 All client relationships operate in complete conformity with corporate tax laws, customs, and CDSCO rules.
               </p>

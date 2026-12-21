@@ -1,5 +1,5 @@
 // LanguageContext.tsx
-import React, { createContext, useContext, useState, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { translations, LanguageCode, languages, LanguageOption } from './translations';
 
 interface LanguageContextProps {
@@ -14,6 +14,11 @@ const LanguageContext = createContext<LanguageContextProps | undefined>(undefine
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguage] = useState<LanguageCode>('en');
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+  }, [language]);
 
   const t = (key: string): string => {
     const translationSet = translations[language] || translations['en'];

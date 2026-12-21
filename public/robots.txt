@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://www.bridgyx.in/sitemap.xml
+
+Sitemap: https://bridgyx.in/sitemap.xml
