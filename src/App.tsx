@@ -36,7 +36,7 @@ const STATIC_ROUTES = [
 ];
 
 function resolveRouteFromPathname(pathname: string): { route: string; openDesk: boolean } {
-  const cleaned = pathname.replace(/^\/+|\/+$/g, '');
+  const cleaned = pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
   if (!cleaned) {
     return { route: 'overview', openDesk: false };
   }
@@ -56,8 +56,12 @@ function resolveRouteFromPathname(pathname: string): { route: string; openDesk: 
 }
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<string>('overview');
-  const [directDeskOpen, setDirectDeskOpen] = useState<boolean>(false);
+  const [activeTab, setActiveTab] = useState<string>(() =>
+    typeof window !== 'undefined' ? resolveRouteFromPathname(window.location.pathname).route : 'overview'
+  );
+  const [directDeskOpen, setDirectDeskOpen] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? resolveRouteFromPathname(window.location.pathname).openDesk : false
+  );
   const { t, language } = useLanguage();
 
   // Initialize optional GA4 & GSC verification once on mount
@@ -198,7 +202,12 @@ export default function App() {
           />
         );
       case 'why-representation':
-        return <RepresentationMatters onContactClick={handleContactOpen} />;
+        return (
+          <RepresentationMatters
+            onContactClick={handleContactOpen}
+            onNavigate={handleTabChange}
+          />
+        );
       case 'programs':
         return <GrowthPrograms onContactClick={handleContactOpen} />;
       case 'industries':

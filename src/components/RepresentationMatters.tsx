@@ -6,6 +6,7 @@ import { useLanguage } from '../LanguageContext';
 
 interface RepresentationMattersProps {
   onContactClick: () => void;
+  onNavigate?: (route: string) => void;
 }
 
 const getLocalizedMattersData = (lang: string) => {
@@ -443,15 +444,42 @@ const getLocalizedMattersData = (lang: string) => {
   return data[lang] || data['en'];
 };
 
-export default function RepresentationMatters({ onContactClick }: RepresentationMattersProps) {
+export default function RepresentationMatters({ onContactClick, onNavigate }: RepresentationMattersProps) {
   const [activeStep, setActiveStep] = useState<number>(0);
   const [journeyPhase, setJourneyPhase] = useState<'foundation' | 'development' | 'growth' | 'expansion'>('foundation');
   const { t, language } = useLanguage();
   const { traditionalProblems, representationPillars, stepsList, journeyDetails } = getLocalizedMattersData(language);
 
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, route: string) => {
+    if (!onNavigate) return;
+    e.preventDefault();
+    onNavigate(route);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <div className="bg-white min-h-screen py-12 md:py-16 text-left">
       <div className="max-w-7xl mx-auto px-6">
+        {/* Breadcrumb */}
+        <nav aria-label="Breadcrumb" className="mb-8">
+          <ol className="flex flex-wrap items-center gap-x-2 text-[11px] font-medium text-slate-400">
+            <li>
+              <a
+                href="/"
+                onClick={(e) => handleLinkClick(e, 'overview')}
+                className="hover:text-gold-600 transition-colors"
+              >
+                {t('navHome')}
+              </a>
+            </li>
+            <li>
+              <ChevronRight className="w-3 h-3 text-slate-300" />
+            </li>
+            <li className="text-navy-900 font-semibold" aria-current="page">
+              {t('navRep')}
+            </li>
+          </ol>
+        </nav>
         
         {/* Header Section */}
         <div className="max-w-3xl mb-16">
@@ -698,6 +726,63 @@ export default function RepresentationMatters({ onContactClick }: Representation
             </div>
           </div>
 
+        </div>
+
+        {/* SECTION 5: NEXT STEPS & INTERNAL LINKS */}
+        <div className="mt-16 bg-slate-50 rounded-3xl p-8 md:p-10 border border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="max-w-xl">
+            <span className="uppercase tracking-[2px] text-[10px] font-bold text-gold-600 block mb-2">
+              {t('footDesk')}
+            </span>
+            <h2 className="heading-serif text-2xl md:text-3xl text-navy-900 leading-tight">
+              {t('ctaTitle')}
+            </h2>
+            <p className="text-xs md:text-sm text-slate-600 font-light leading-relaxed mt-3">
+              {t('ctaDesc')}
+            </p>
+            <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-xs font-semibold text-navy-900">
+              <a
+                href="/programs"
+                onClick={(e) => handleLinkClick(e, 'programs')}
+                className="inline-flex items-center gap-x-1.5 hover:text-gold-600 transition-colors"
+              >
+                <span>{t('navProg')}</span>
+                <ArrowRight className="w-3.5 h-3.5 text-gold-500" />
+              </a>
+              <a
+                href="/industries"
+                onClick={(e) => handleLinkClick(e, 'industries')}
+                className="inline-flex items-center gap-x-1.5 hover:text-gold-600 transition-colors"
+              >
+                <span>{t('navIndustries')}</span>
+                <ArrowRight className="w-3.5 h-3.5 text-gold-500" />
+              </a>
+              <a
+                href="/mice"
+                onClick={(e) => handleLinkClick(e, 'mice')}
+                className="inline-flex items-center gap-x-1.5 hover:text-gold-600 transition-colors"
+              >
+                <span>{t('navMice')}</span>
+                <ArrowRight className="w-3.5 h-3.5 text-gold-500" />
+              </a>
+              <a
+                href="/faq"
+                onClick={(e) => handleLinkClick(e, 'faq')}
+                className="inline-flex items-center gap-x-1.5 hover:text-gold-600 transition-colors"
+              >
+                <span>{t('navFaq')}</span>
+                <ArrowRight className="w-3.5 h-3.5 text-gold-500" />
+              </a>
+            </div>
+          </div>
+
+          <button
+            onClick={onContactClick}
+            className="w-full lg:w-auto px-8 py-4 bg-navy-900 hover:bg-black text-white text-xs tracking-widest uppercase font-bold rounded-xl border border-gold-500/20 flex items-center justify-center gap-x-2 cursor-pointer transition-colors flex-shrink-0"
+          >
+            <span>{t('btnContactOurDesk')}</span>
+            <ArrowRight className="w-4 h-4 text-gold-500" />
+          </button>
         </div>
 
       </div>
