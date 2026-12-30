@@ -16,6 +16,8 @@ export interface HeaderTranslations {
     faq: string;
   };
   btnContact: string;
+  btnLogin: string;
+  btnSignOut: string;
 }
 
 export const HEADER_NAV_ITEMS: NavItemConfig[] = [
@@ -38,6 +40,8 @@ export const headerTranslations: Record<LanguageCode, HeaderTranslations> = {
       faq: 'FAQ',
     },
     btnContact: 'Contact Us',
+    btnLogin: 'Login',
+    btnSignOut: 'Sign Out',
   },
   es: {
     nav: {
@@ -49,6 +53,8 @@ export const headerTranslations: Record<LanguageCode, HeaderTranslations> = {
       faq: 'PREGUNTAS\nFRECUENTES',
     },
     btnContact: 'Contáctenos',
+    btnLogin: 'Acceder',
+    btnSignOut: 'Salir',
   },
   fr: {
     nav: {
@@ -60,6 +66,8 @@ export const headerTranslations: Record<LanguageCode, HeaderTranslations> = {
       faq: 'FAQ',
     },
     btnContact: 'Contactez-nous',
+    btnLogin: 'Connexion',
+    btnSignOut: 'Déconnexion',
   },
   de: {
     nav: {
@@ -71,6 +79,8 @@ export const headerTranslations: Record<LanguageCode, HeaderTranslations> = {
       faq: 'FAQ',
     },
     btnContact: 'Kontakt',
+    btnLogin: 'Anmelden',
+    btnSignOut: 'Abmelden',
   },
   ko: {
     nav: {
@@ -82,6 +92,8 @@ export const headerTranslations: Record<LanguageCode, HeaderTranslations> = {
       faq: '자주 묻는 질문',
     },
     btnContact: '문의하기',
+    btnLogin: '로그인',
+    btnSignOut: '로그아웃',
   },
   ja: {
     nav: {
@@ -93,6 +105,8 @@ export const headerTranslations: Record<LanguageCode, HeaderTranslations> = {
       faq: 'よくある質問',
     },
     btnContact: 'お問い合わせ',
+    btnLogin: 'ログイン',
+    btnSignOut: 'ログアウト',
   },
   ru: {
     nav: {
@@ -104,6 +118,8 @@ export const headerTranslations: Record<LanguageCode, HeaderTranslations> = {
       faq: 'FAQ',
     },
     btnContact: 'Связаться',
+    btnLogin: 'Войти',
+    btnSignOut: 'Выйти',
   },
   zh: {
     nav: {
@@ -115,6 +131,8 @@ export const headerTranslations: Record<LanguageCode, HeaderTranslations> = {
       faq: '常见问题',
     },
     btnContact: '联系我们',
+    btnLogin: '登录',
+    btnSignOut: '退出',
   },
   ar: {
     nav: {
@@ -126,6 +144,8 @@ export const headerTranslations: Record<LanguageCode, HeaderTranslations> = {
       faq: 'الأسئلة الشائعة',
     },
     btnContact: 'اتصل بنا',
+    btnLogin: 'تسجيل الدخول',
+    btnSignOut: 'تسجيل الخروج',
   },
 };
 

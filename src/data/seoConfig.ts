@@ -135,6 +135,17 @@ export const STATIC_ROUTE_SEO: Record<string, RouteSeoMeta> = {
       { name: 'Terms of Engagement', path: '/terms-of-engagement' },
     ],
   },
+  login: {
+    title: 'Portal Login | BRIDGYX',
+    description: 'Sign in to the BRIDGYX executive and customer portal.',
+    keywords: 'BRIDGYX Portal Login',
+    path: '/login',
+    robots: 'noindex, nofollow',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Login', path: '/login' },
+    ],
+  },
   'not-found': {
     title: 'Page Not Found | BRIDGYX',
     description:

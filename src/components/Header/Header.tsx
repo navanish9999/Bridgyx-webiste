@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Menu, X, MessageSquare } from 'lucide-react';
+import { Menu, X, MessageSquare, LogIn, LogOut } from 'lucide-react';
 import Logo from '../Logo/Logo';
 import { useLanguage } from '../../LanguageContext';
+import { useAuth } from '../../AuthContext';
 import LanguageSwitcher from '../LanguageSwitcher/LanguageSwitcher';
 import { HEADER_NAV_ITEMS, getHeaderTranslations } from '../utils/headerTranslations';
 import './Header.css';
@@ -15,6 +16,7 @@ interface HeaderProps {
 export default function Header({ activeTab, setActiveTab, onContactClick }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { language } = useLanguage();
+  const { user, logout } = useAuth();
   const copy = getHeaderTranslations(language);
 
   const handleTabClick = (tabId: string) => {
@@ -71,6 +73,32 @@ export default function Header({ activeTab, setActiveTab, onContactClick }: Head
           <div className="nav-desktop-actions">
             <LanguageSwitcher />
 
+            {user ? (
+              <button
+                type="button"
+                onClick={logout}
+                className="nav-login-btn"
+              >
+                <LogOut className="nav-action-icon" />
+                <span>{copy.btnSignOut}</span>
+              </button>
+            ) : (
+              <a
+                href="/login"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleTabClick('login');
+                }}
+                aria-current={activeTab === 'login' ? 'page' : undefined}
+                className={`nav-login-btn ${
+                  activeTab === 'login' ? 'nav-login-btn-active' : ''
+                }`}
+              >
+                <LogIn className="nav-action-icon" />
+                <span>{copy.btnLogin}</span>
+              </a>
+            )}
+
             <button onClick={onContactClick} className="nav-contact-btn">
               <MessageSquare className="nav-action-icon" />
               <span>{copy.btnContact}</span>
@@ -121,6 +149,32 @@ export default function Header({ activeTab, setActiveTab, onContactClick }: Head
             <div className="nav-mobile-lang-row">
               <LanguageSwitcher />
             </div>
+
+            {user ? (
+              <button
+                type="button"
+                onClick={() => {
+                  logout();
+                  setMobileMenuOpen(false);
+                }}
+                className="nav-mobile-login-btn"
+              >
+                <LogOut className="nav-mobile-gold-icon" />
+                <span>{copy.btnSignOut}</span>
+              </button>
+            ) : (
+              <a
+                href="/login"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleTabClick('login');
+                }}
+                className="nav-mobile-login-btn"
+              >
+                <LogIn className="nav-mobile-gold-icon" />
+                <span>{copy.btnLogin}</span>
+              </a>
+            )}
 
             <button
               onClick={() => {

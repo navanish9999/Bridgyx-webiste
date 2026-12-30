@@ -1,0 +1,194 @@
+.customer-portal {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.customer-portal-header {
+  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 1rem;
+}
+
+.customer-portal-eyebrow {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-gold-600);
+  margin-bottom: 0.25rem;
+}
+
+.customer-portal-title {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-navy-900);
+}
+
+.customer-portal-desc {
+  margin-top: 0.375rem;
+  font-size: 0.75rem;
+  color: #64748b;
+  font-weight: 300;
+  line-height: 1.625;
+}
+
+.customer-portal-empty {
+  background-color: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 1rem;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: #64748b;
+}
+
+.customer-records-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.customer-record-card {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.customer-record-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.customer-record-program {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--color-gold-700);
+}
+
+.customer-record-status {
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+  background-color: var(--color-navy-900);
+  color: var(--color-gold-400);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.customer-record-company {
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--color-navy-900);
+}
+
+.customer-record-meta {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 0.75rem;
+  background-color: #ffffff;
+  border: 1px solid #f1f5f9;
+  border-radius: 0.75rem;
+  padding: 0.875rem;
+}
+
+.customer-meta-item {
+  display: flex;
+  align-items: flex-start;
+  column-gap: 0.5rem;
+}
+
+.customer-meta-icon {
+  width: 0.875rem;
+  height: 0.875rem;
+  color: var(--color-gold-600);
+  margin-top: 0.125rem;
+  flex-shrink: 0;
+}
+
+.customer-meta-label {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #94a3b8;
+}
+
+.customer-meta-value {
+  font-size: 0.75rem;
+  color: var(--color-navy-900);
+  font-weight: 500;
+}
+
+.customer-record-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.customer-record-notes {
+  font-size: 0.8125rem;
+  color: #334155;
+  font-weight: 300;
+  line-height: 1.625;
+}
+
+.customer-record-milestone {
+  background-color: #ffffff;
+  border: 1px solid rgba(201, 169, 97, 0.35);
+  border-radius: 0.75rem;
+  padding: 0.875rem;
+  display: flex;
+  align-items: flex-start;
+  column-gap: 0.5rem;
+}
+
+.customer-milestone-icon {
+  width: 1rem;
+  height: 1rem;
+  color: var(--color-gold-600);
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+}
+
+.customer-milestone-text {
+  font-size: 0.75rem;
+  color: var(--color-navy-900);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.customer-record-footer {
+  padding-top: 0.75rem;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: #94a3b8;
+}
+
+@media (min-width: 640px) {
+  .customer-record-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .customer-records-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
