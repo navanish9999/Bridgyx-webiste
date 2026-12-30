@@ -4,6 +4,11 @@
       "username": "customer1",
       "password": "Customer@123",
       "role": "customer"
+    },
+    {
+      "username": "abc",
+      "password": "abc@123",
+      "role": "customer"
     }
   ],
   "records": []
