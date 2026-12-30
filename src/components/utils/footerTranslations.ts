@@ -31,7 +31,7 @@ export const footerTranslations: Record<LanguageCode, FooterTranslations> = {
     commitmentTitle: 'Our Response Commitment',
     commitmentQuote: '"We respond within one business day."',
     footChannel: 'OFFICIAL CHANNELS',
-    navigationTitle: 'Dashboard Navigation',
+    navigationTitle: 'Dashboard Navigations',
     quickLinks: [
       { id: 'overview', path: '/', label: 'Home Hub' },
       { id: 'why-representation', path: '/why-representation', label: 'Why Representation Matters' },
