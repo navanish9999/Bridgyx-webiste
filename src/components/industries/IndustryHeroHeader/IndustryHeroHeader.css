@@ -1,0 +1,31 @@
+.industry-hero-header {
+  max-width: 56rem;
+  margin-bottom: 4rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.industry-hero-eyebrow {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--color-gold-500);
+  margin-bottom: 0.75rem;
+}
+
+.industry-hero-title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 2.25rem;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--color-navy-900);
+}
+
+@media (min-width: 768px) {
+  .industry-hero-title {
+    font-size: 3rem;
+  }
+}

@@ -821,6 +821,3 @@ export const ADJACENT_SECTORS: AdjacentSector[] = [
 
 export const getIndustryBySlug = (slug: string): IndustryPageData | undefined =>
   PRIMARY_INDUSTRIES.find((item) => item.slug === slug);
-
-export const getIndustryByPath = (path: string): IndustryPageData | undefined =>
-  PRIMARY_INDUSTRIES.find((item) => item.path === path);

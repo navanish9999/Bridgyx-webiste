@@ -1,0 +1,141 @@
+.site-nav {
+  background-color: #ffffff;
+  border-bottom: 1px solid #f1f5f9;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.site-nav-container {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+.site-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 5rem;
+  transition: all 0.3s ease;
+}
+
+.nav-es .site-nav-inner {
+  height: 6rem;
+}
+
+.nav-desktop-links {
+  display: none;
+}
+
+.nav-desktop-actions {
+  display: none;
+}
+
+.nav-mobile-actions {
+  display: flex;
+  align-items: center;
+  column-gap: 0.75rem;
+}
+
+.nav-mobile-toggle {
+  padding: 0.5rem;
+  color: var(--color-navy-900);
+  transition: color 0.15s ease;
+}
+
+.nav-mobile-toggle:hover {
+  color: var(--color-gold-500);
+}
+
+.nav-mobile-drawer {
+  background-color: #ffffff;
+  border-top: 1px solid #f1f5f9;
+  position: absolute;
+  top: 5rem;
+  left: 0;
+  right: 0;
+  padding: 1.5rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  row-gap: 1rem;
+  z-index: 40;
+}
+
+.nav-es .nav-mobile-drawer {
+  top: 6rem;
+}
+
+.nav-link {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.nav-lang-long .nav-link {
+  white-space: nowrap;
+}
+
+.nav-es .nav-link {
+  text-align: center;
+  line-height: 1.2;
+  white-space: pre-line;
+}
+
+.nav-mobile-link {
+  text-align: left;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.625rem 1rem;
+  border-radius: 0.75rem;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-es .nav-mobile-link {
+  text-align: left;
+  line-height: 1.2;
+  white-space: pre-line;
+}
+
+@media (min-width: 640px) {
+  .nav-desktop-actions {
+    display: flex;
+    align-items: center;
+    column-gap: 1rem;
+  }
+
+  .nav-mobile-actions {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .nav-desktop-links {
+    display: flex;
+    align-items: center;
+    column-gap: 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .nav-lang-long .nav-desktop-links {
+    column-gap: 1rem;
+  }
+
+  .nav-mobile-toggle,
+  .nav-mobile-drawer {
+    display: none;
+  }
+}
+
+@media (min-width: 1280px) {
+  .nav-desktop-links {
+    column-gap: 1.75rem;
+  }
+
+  .nav-lang-long .nav-desktop-links {
+    column-gap: 1rem;
+  }
+}

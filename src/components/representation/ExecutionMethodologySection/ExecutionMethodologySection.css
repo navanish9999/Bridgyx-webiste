@@ -1,0 +1,35 @@
+.rep-methodology-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 3rem;
+  align-items: start;
+  margin-bottom: 5rem;
+}
+
+.rep-methodology-eyebrow {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--color-gold-500);
+  margin-bottom: 0.5rem;
+}
+
+.rep-methodology-detail {
+  background-color: #f8fafc;
+  border-radius: 1rem;
+  padding: 2rem;
+  border: 1px solid rgba(226, 232, 240, 0.4);
+  position: relative;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+@media (min-width: 1024px) {
+  .rep-methodology-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}

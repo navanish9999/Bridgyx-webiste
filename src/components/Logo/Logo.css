@@ -1,0 +1,19 @@
+.brand-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  user-select: none;
+}
+
+.brand-logo-letters {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.18em;
+  font-family: "Cormorant Garamond", serif;
+}
+
+.brand-logo-y {
+  display: inline-block;
+  transform: scaleY(1.38) translateY(-0.04em);
+  transform-origin: top center;
+}

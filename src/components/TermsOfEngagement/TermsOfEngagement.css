@@ -1,0 +1,26 @@
+.terms-page {
+  padding-block: 5rem;
+  background-color: #ffffff;
+  text-align: left;
+}
+
+.terms-container {
+  max-width: 56rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+.terms-title {
+  font-family: var(--font-serif);
+  font-size: 2.25rem;
+  color: var(--color-navy-900);
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 768px) {
+  .terms-title {
+    font-size: 3rem;
+  }
+}

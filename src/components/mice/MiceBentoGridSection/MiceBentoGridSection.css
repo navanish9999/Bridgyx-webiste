@@ -1,0 +1,13 @@
+.mice-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 2rem;
+  margin-bottom: 5rem;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .mice-bento-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}

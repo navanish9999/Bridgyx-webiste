@@ -1,0 +1,15 @@
+.feasibility-estimator-panel {
+  background-color: var(--color-navy-900);
+  color: #ffffff;
+  border-radius: 1.5rem;
+  padding: 2rem;
+  border: 1px solid rgba(201, 169, 97, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .feasibility-estimator-panel {
+    padding: 3rem;
+  }
+}

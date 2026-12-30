@@ -1,0 +1,24 @@
+.not-found-page {
+  background-color: #ffffff;
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: 5rem;
+  padding-inline: 1.5rem;
+}
+
+.not-found-title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 2.25rem;
+  letter-spacing: -0.025em;
+  color: var(--color-navy-900);
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 768px) {
+  .not-found-title {
+    font-size: 3rem;
+  }
+}
