@@ -1,0 +1,19 @@
+.app-shell {
+  background-color: #ffffff;
+  min-height: 100vh;
+  color: #334155;
+  font-family: var(--font-sans);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.app-shell ::selection {
+  background-color: var(--color-gold-100);
+  color: var(--color-gold-900);
+}
+
+.app-main {
+  position: relative;
+  overflow: hidden;
+}

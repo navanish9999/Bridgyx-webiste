@@ -23,37 +23,28 @@ export default function RepresentationNextStepsSection({
 
   return (
     <div className="rep-next-steps">
-      <div className="max-w-xl">
-        <span className="uppercase tracking-[2px] text-[10px] font-bold text-gold-600 block mb-2">
-          {copy.footDesk}
-        </span>
-        <h2 className="heading-serif text-2xl md:text-3xl text-navy-900 leading-tight">
-          {copy.ctaTitle}
-        </h2>
-        <p className="text-xs md:text-sm text-slate-600 font-light leading-relaxed mt-3">
-          {copy.ctaDesc}
-        </p>
-        <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-xs font-semibold text-navy-900">
+      <div className="rep-next-steps-body">
+        <span className="rep-next-steps-eyebrow">{copy.footDesk}</span>
+        <h2 className="rep-next-steps-title">{copy.ctaTitle}</h2>
+        <p className="rep-next-steps-desc">{copy.ctaDesc}</p>
+        <div className="rep-next-steps-links">
           {internalLinks.map((link) => (
             <a
               key={link.route}
               href={link.href}
               onClick={(e) => onLinkClick(e, link.route)}
-              className="inline-flex items-center gap-x-1.5 hover:text-gold-600 transition-colors"
+              className="rep-next-steps-link"
             >
               <span>{link.label}</span>
-              <ArrowRight className="w-3.5 h-3.5 text-gold-500" />
+              <ArrowRight className="rep-next-steps-link-icon" />
             </a>
           ))}
         </div>
       </div>
 
-      <button
-        onClick={onContactClick}
-        className="w-full lg:w-auto px-8 py-4 bg-navy-900 hover:bg-black text-white text-xs tracking-widest uppercase font-bold rounded-xl border border-gold-500/20 flex items-center justify-center gap-x-2 cursor-pointer transition-colors flex-shrink-0"
-      >
+      <button onClick={onContactClick} className="rep-next-steps-cta-btn">
         <span>{copy.btnContactOurDesk}</span>
-        <ArrowRight className="w-4 h-4 text-gold-500" />
+        <ArrowRight className="rep-next-steps-cta-icon" />
       </button>
     </div>
   );

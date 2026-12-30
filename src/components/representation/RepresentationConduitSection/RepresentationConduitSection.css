@@ -7,6 +7,22 @@
   margin-bottom: 5rem;
 }
 
+.rep-conduit-label {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 9px;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+.rep-conduit-title {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--color-navy-900);
+  margin-top: 0.5rem;
+  margin-bottom: 2rem;
+}
+
 .rep-conduit-flow {
   display: flex;
   flex-direction: column;
@@ -17,9 +33,95 @@
   margin-inline: auto;
 }
 
+.rep-conduit-node {
+  background-color: #ffffff;
+  border-radius: 0.75rem;
+  padding: 1rem 1.5rem;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  border: 1px solid #f1f5f9;
+  width: 100%;
+  text-align: center;
+}
+
+.rep-conduit-node-eyebrow {
+  font-size: 10px;
+  font-family: var(--font-mono);
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.rep-conduit-node-title {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  color: var(--color-navy-900);
+  margin-top: 0.25rem;
+}
+
+.rep-conduit-arrow {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--color-gold-500);
+  transform: rotate(90deg);
+}
+
+.rep-conduit-hub {
+  background-color: var(--color-navy-900);
+  border-radius: 0.75rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid rgba(201, 169, 97, 0.3);
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+.rep-conduit-hub-eyebrow {
+  font-size: 10px;
+  font-family: var(--font-mono);
+  color: var(--color-gold-500);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.rep-conduit-hub-title {
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-top: 0.25rem;
+}
+
+.rep-conduit-hub-desc {
+  font-size: 9px;
+  color: #94a3b8;
+  margin-top: 0.25rem;
+}
+
+.rep-conduit-bottom {
+  font-size: 0.75rem;
+  color: #64748b;
+  margin-top: 2rem;
+  max-width: 28rem;
+  margin-inline: auto;
+  font-weight: 300;
+  line-height: 1.625;
+}
+
 @media (min-width: 768px) {
   .rep-conduit-flow {
     flex-direction: row;
     column-gap: 3rem;
+  }
+
+  .rep-conduit-node {
+    width: 14rem;
+  }
+
+  .rep-conduit-hub {
+    width: 16rem;
+  }
+
+  .rep-conduit-arrow {
+    transform: rotate(0deg);
   }
 }

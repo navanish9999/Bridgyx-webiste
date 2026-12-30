@@ -6,10 +6,222 @@
   border: 1px solid rgba(201, 169, 97, 0.2);
   position: relative;
   overflow: hidden;
+  box-shadow: 0 20px 25px -5px rgba(2, 6, 23, 0.3);
+}
+
+.rep-journey-glow {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 16rem;
+  height: 16rem;
+  background-color: rgba(201, 169, 97, 0.05);
+  border-radius: 9999px;
+  filter: blur(48px);
+}
+
+.rep-journey-header {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid #1e293b;
+}
+
+.rep-journey-intro {
+  max-width: 36rem;
+  text-align: left;
+}
+
+.rep-journey-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--color-gold-500);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.rep-journey-title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.875rem;
+  color: #ffffff;
+  letter-spacing: -0.025em;
+}
+
+.rep-journey-desc {
+  color: #94a3b8;
+  font-size: 0.75rem;
+  margin-top: 0.75rem;
+  font-weight: 300;
+  line-height: 1.625;
+}
+
+.rep-journey-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-self: flex-start;
+}
+
+.rep-journey-tab {
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid #1e293b;
+  background-color: var(--color-navy-800);
+  color: #cbd5e1;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.rep-journey-tab:hover {
+  border-color: #334155;
+}
+
+.rep-journey-tab-active {
+  background-color: var(--color-gold-500);
+  border-color: var(--color-gold-500);
+  color: var(--color-navy-900);
+  font-weight: 700;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+}
+
+.rep-journey-tab-active:hover {
+  border-color: var(--color-gold-500);
+}
+
+.rep-journey-content {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 2rem;
+  text-align: left;
+}
+
+.rep-journey-summary {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.rep-journey-months {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-gold-500);
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.rep-journey-phase-title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.rep-journey-phase-actions {
+  color: #94a3b8;
+  font-size: 0.75rem;
+  margin-top: 0.75rem;
+  font-weight: 300;
+  line-height: 1.625;
+}
+
+.rep-journey-footer-note {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #1e293b;
+  font-size: 11px;
+  color: #64748b;
+  font-family: var(--font-mono);
+}
+
+.rep-journey-objectives-box {
+  background-color: rgba(30, 41, 59, 0.4);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  border: 1px solid #1e293b;
+}
+
+.rep-journey-objectives-title {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.75rem;
+  color: var(--color-gold-500);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 1rem;
+}
+
+.rep-journey-objectives-list {
+  display: flex;
+  flex-direction: column;
+  row-gap: 1rem;
+}
+
+.rep-journey-objective-item {
+  display: flex;
+  column-gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.rep-journey-objective-num {
+  width: 1.25rem;
+  height: 1.25rem;
+  background-color: rgba(201, 169, 97, 0.1);
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--color-gold-500);
+  margin-top: 0.125rem;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.rep-journey-objective-text {
+  font-size: 0.75rem;
+  color: #cbd5e1;
+  line-height: 1.625;
+  font-weight: 300;
 }
 
 @media (min-width: 768px) {
   .rep-journey-panel {
     padding: 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .rep-journey-header {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .rep-journey-tabs {
+    align-self: center;
+  }
+
+  .rep-journey-content {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .rep-journey-summary {
+    grid-column: span 5 / span 5;
+  }
+
+  .rep-journey-objectives-box {
+    grid-column: span 7 / span 7;
   }
 }

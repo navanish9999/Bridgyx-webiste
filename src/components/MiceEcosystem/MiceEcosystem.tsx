@@ -19,12 +19,10 @@ export default function MiceEcosystem() {
   return (
     <div className="mice-page" dir={language === 'ar' ? 'rtl' : 'ltr'}>
       <div className="mice-container">
-        <div className="max-w-3xl mb-16">
+        <div className="mice-header">
           <span className="mice-eyebrow">{copy.miceLabel}</span>
           <h1 className="mice-title">{copy.miceTitle}</h1>
-          <p className="text-slate-600 mt-4 text-base font-light leading-relaxed">
-            {copy.miceDesc}
-          </p>
+          <p className="mice-description">{copy.miceDesc}</p>
         </div>
 
         <MiceBentoGridSection

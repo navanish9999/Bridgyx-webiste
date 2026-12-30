@@ -17,41 +17,39 @@ const COMPARISON_ROWS = [
 
 export default function ProgramComparisonTable({ language }: ProgramComparisonTableProps) {
   return (
-    <div
-      id="program-comparison-grid-container"
-      className="program-comparison-box"
-    >
-      <div className="min-w-[700px]">
-        <span
-          id="prog-comparison-header"
-          className="uppercase tracking-[2px] text-[9px] font-bold text-slate-400 block mb-1"
-        >
+    <div id="program-comparison-grid-container" className="program-comparison-box">
+      <div className="program-comparison-inner">
+        <span id="prog-comparison-header" className="program-comparison-eyebrow">
           {getExtraTranslation(language, 'progCompHeader')}
         </span>
-        <h2 id="prog-comparison-title" className="font-serif text-xl text-navy-900 mb-8">
+        <h2 id="prog-comparison-title" className="program-comparison-title">
           {getExtraTranslation(language, 'progCompTitle')}
         </h2>
 
-        <table className="w-full text-xs">
+        <table className="program-comparison-table">
           <thead>
-            <tr className="border-b border-slate-200 text-left text-[10px] font-bold text-navy-900 uppercase tracking-wider">
-              <th className="pb-4 w-1/4">{getExtraTranslation(language, 'progCompDimension')}</th>
-              <th className="pb-4 w-3/8 text-slate-500">
+            <tr className="program-comparison-thead-row">
+              <th className="program-comparison-th program-comparison-th--dim">
+                {getExtraTranslation(language, 'progCompDimension')}
+              </th>
+              <th className="program-comparison-th program-comparison-th--ma">
                 {getExtraTranslation(language, 'progCompMarketAccess')}
               </th>
-              <th className="pb-4 w-3/8 text-gold-600">
+              <th className="program-comparison-th program-comparison-th--gp">
                 {getExtraTranslation(language, 'progCompGrowthPartner')}
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-200/60 text-slate-600">
+          <tbody className="program-comparison-tbody">
             {COMPARISON_ROWS.map((row) => (
-              <tr key={row.dimKey}>
-                <td className="py-4 font-bold text-navy-900">
+              <tr key={row.dimKey} className="program-comparison-row">
+                <td className="program-comparison-cell program-comparison-cell--dim">
                   {getExtraTranslation(language, row.dimKey)}
                 </td>
-                <td className="py-4 font-light">{getExtraTranslation(language, row.maKey)}</td>
-                <td className="py-4 font-light text-navy-900 font-medium">
+                <td className="program-comparison-cell program-comparison-cell--ma">
+                  {getExtraTranslation(language, row.maKey)}
+                </td>
+                <td className="program-comparison-cell program-comparison-cell--gp">
                   {getExtraTranslation(language, row.gpKey)}
                 </td>
               </tr>

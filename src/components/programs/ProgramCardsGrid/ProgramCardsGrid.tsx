@@ -25,83 +25,79 @@ export default function ProgramCardsGrid({
           <div
             key={prog.id}
             id={`program-card-${prog.id}`}
-            className={`rounded-3xl p-8 border flex flex-col justify-between h-full relative overflow-hidden transition-all duration-300 ${
-              isGrowthPartner
-                ? 'bg-navy-900 text-white border-navy-800 shadow-xl shadow-navy-950/10'
-                : 'bg-white text-slate-800 border-slate-100 hover:border-slate-200 shadow-sm'
+            className={`program-card ${
+              isGrowthPartner ? 'program-card--featured' : 'program-card--standard'
             }`}
           >
-            {isGrowthPartner && (
-              <div className="absolute top-0 right-0 w-48 h-48 bg-gold-500/5 rounded-full blur-2xl" />
-            )}
+            {isGrowthPartner && <div className="program-card-glow" />}
 
             <div>
-              <div className="flex items-center justify-between mb-6">
+              <div className="program-card-badge-row">
                 <span
-                  className={`px-3.5 py-1.5 rounded-full text-[9px] font-bold tracking-wider uppercase ${
+                  className={`program-card-badge ${
                     isGrowthPartner
-                      ? 'bg-gold-500/10 text-gold-500 border border-gold-500/20'
-                      : 'bg-slate-100 text-slate-500 border border-slate-200/50'
+                      ? 'program-card-badge--featured'
+                      : 'program-card-badge--standard'
                   }`}
                 >
                   {prog.badge}
                 </span>
               </div>
 
-              <h2 className="font-serif text-2xl font-bold tracking-tight mb-2">{prog.name}</h2>
+              <h2 className="program-card-title">{prog.name}</h2>
               <p
-                className={`text-xs font-light mb-6 ${
-                  isGrowthPartner ? 'text-gold-500' : 'text-slate-500'
+                className={`program-card-tagline ${
+                  isGrowthPartner ? 'program-card-tagline--featured' : ''
                 }`}
               >
                 {prog.tagline}
               </p>
 
               <div
-                className={`h-px w-full mb-6 ${
-                  isGrowthPartner ? 'bg-slate-800' : 'bg-slate-100'
+                className={`program-card-divider ${
+                  isGrowthPartner ? 'program-card-divider--featured' : ''
                 }`}
               />
 
-              <div className="mb-6">
-                <span className="text-[9px] font-bold tracking-widest uppercase block mb-1.5 text-slate-400">
-                  {copy.progObjective}
-                </span>
+              <div className="program-card-section">
+                <span className="program-card-section-label">{copy.progObjective}</span>
                 <p
-                  className={`text-xs leading-relaxed font-light ${
-                    isGrowthPartner ? 'text-slate-300' : 'text-slate-600'
+                  className={`program-card-section-text ${
+                    isGrowthPartner ? 'program-card-section-text--featured' : ''
                   }`}
                 >
                   {prog.objective}
                 </p>
               </div>
 
-              <div className="mb-6">
-                <span className="text-[9px] font-bold tracking-widest uppercase block mb-1.5 text-slate-400">
-                  {copy.progBestSuited}
-                </span>
+              <div className="program-card-section">
+                <span className="program-card-section-label">{copy.progBestSuited}</span>
                 <p
-                  className={`text-xs leading-relaxed font-light ${
-                    isGrowthPartner ? 'text-slate-300' : 'text-slate-600'
+                  className={`program-card-section-text ${
+                    isGrowthPartner ? 'program-card-section-text--featured' : ''
                   }`}
                 >
                   {prog.bestSuitedFor}
                 </p>
               </div>
 
-              <div className="mb-8">
-                <span className="text-[9px] font-bold tracking-widest uppercase block mb-3.5 text-slate-400">
+              <div className="program-card-section--deliverables">
+                <span className="program-card-section-label program-card-section-label--deliverables">
                   {copy.progDeliverables}
                 </span>
-                <ul className="space-y-3 text-xs font-light">
+                <ul className="program-card-deliverables">
                   {prog.deliverables.map((del, dIdx) => (
-                    <li key={dIdx} className="flex gap-x-2.5 items-start">
+                    <li key={dIdx} className="program-card-deliverable-item">
                       <Check
-                        className={`w-4 h-4 flex-shrink-0 mt-0.5 ${
-                          isGrowthPartner ? 'text-gold-500' : 'text-slate-400'
+                        className={`program-card-deliverable-icon ${
+                          isGrowthPartner ? 'program-card-deliverable-icon--featured' : ''
                         }`}
                       />
-                      <span className={isGrowthPartner ? 'text-slate-300' : 'text-slate-600'}>
+                      <span
+                        className={`program-card-section-text ${
+                          isGrowthPartner ? 'program-card-section-text--featured' : ''
+                        }`}
+                      >
                         {del}
                       </span>
                     </li>
@@ -111,18 +107,16 @@ export default function ProgramCardsGrid({
             </div>
 
             <div
-              className={`mt-auto pt-6 border-t ${
-                isGrowthPartner ? 'border-slate-850' : 'border-slate-100'
+              className={`program-card-footer ${
+                isGrowthPartner ? 'program-card-footer--featured' : ''
               }`}
             >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-y-4">
+              <div className="program-card-footer-inner">
                 <div>
-                  <span className="text-[8.5px] font-bold uppercase tracking-widest block mb-0.5 text-slate-400">
-                    {copy.progTimeline}
-                  </span>
+                  <span className="program-card-timeline-label">{copy.progTimeline}</span>
                   <span
-                    className={`text-xs font-semibold ${
-                      isGrowthPartner ? 'text-white' : 'text-slate-800'
+                    className={`program-card-timeline-value ${
+                      isGrowthPartner ? 'program-card-timeline-value--featured' : ''
                     }`}
                   >
                     {prog.timeline}
@@ -132,14 +126,12 @@ export default function ProgramCardsGrid({
                 <button
                   id={`btn-enquire-${prog.id}`}
                   onClick={onContactClick}
-                  className={`px-5 py-2.5 text-xs font-bold uppercase tracking-wider rounded-lg flex items-center justify-center gap-x-1 cursor-pointer transition-colors ${
-                    isGrowthPartner
-                      ? 'bg-gold-500 hover:bg-gold-600 text-navy-900'
-                      : 'bg-navy-900 hover:bg-navy-800 text-white'
+                  className={`program-card-cta ${
+                    isGrowthPartner ? 'program-card-cta--featured' : 'program-card-cta--standard'
                   }`}
                 >
                   <span>{isGrowthPartner ? copy.btnPartnerProgram : copy.btnAccessProgram}</span>
-                  <ArrowUpRight className="w-4 h-4" />
+                  <ArrowUpRight className="program-card-cta-icon" />
                 </button>
               </div>
             </div>

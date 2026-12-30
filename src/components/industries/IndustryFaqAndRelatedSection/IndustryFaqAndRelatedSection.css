@@ -1,3 +1,189 @@
+.industry-faq-section {
+  margin-bottom: 5rem;
+}
+
+.industry-faq-header {
+  max-width: 42rem;
+  margin-bottom: 2rem;
+}
+
+.industry-faq-eyebrow {
+  display: block;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--color-gold-500);
+}
+
+.industry-faq-heading {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.875rem;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--color-navy-900);
+}
+
+.industry-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 56rem;
+}
+
+.industry-faq-item {
+  border: 1px solid rgba(226, 232, 240, 0.7);
+  border-radius: 1rem;
+  overflow: hidden;
+  background-color: #ffffff;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.industry-faq-item--open {
+  background-color: #f8fafc;
+  border-color: rgba(201, 169, 97, 0.4);
+}
+
+.industry-faq-trigger {
+  width: 100%;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  column-gap: 1rem;
+  cursor: pointer;
+}
+
+.industry-faq-question {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  color: var(--color-navy-900);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.industry-faq-chevron {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  color: #94a3b8;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.industry-faq-chevron--open {
+  transform: rotate(180deg);
+  color: var(--color-gold-500);
+}
+
+.industry-faq-answer-wrap {
+  border-top: 1px solid rgba(226, 232, 240, 0.6);
+  background-color: #ffffff;
+}
+
+.industry-faq-answer {
+  padding: 1.5rem;
+  font-size: 0.75rem;
+  color: #475569;
+  font-weight: 300;
+  line-height: 1.625;
+}
+
+.industry-related-section {
+  margin-bottom: 4rem;
+  padding-top: 3rem;
+  border-top: 1px solid #f1f5f9;
+}
+
+.industry-related-header {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.industry-related-heading {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--color-navy-900);
+}
+
+.industry-related-view-all {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 700;
+  color: var(--color-gold-600);
+  transition: color 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  column-gap: 0.25rem;
+}
+
+.industry-related-view-all:hover {
+  color: var(--color-navy-900);
+}
+
+.industry-related-view-all-icon {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.industry-related-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.industry-related-card {
+  background-color: #f8fafc;
+  border: 1px solid #f1f5f9;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.industry-related-card:hover {
+  background-color: #ffffff;
+  border-color: rgba(201, 169, 97, 0.5);
+}
+
+.industry-related-card-badge {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--color-gold-600);
+}
+
+.industry-related-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 700;
+  color: var(--color-navy-900);
+  transition: color 0.2s ease;
+}
+
+.industry-related-card:hover .industry-related-card-title {
+  color: var(--color-gold-700);
+}
+
+.industry-related-card-subtitle {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  color: #64748b;
+  font-weight: 300;
+  line-height: 1.625;
+}
+
 .industry-cta-panel {
   background-color: var(--color-navy-900);
   color: #ffffff;
@@ -7,7 +193,96 @@
   text-align: center;
 }
 
+.industry-cta-heading {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.875rem;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.industry-cta-desc {
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 300;
+  max-width: 36rem;
+  margin-inline: auto;
+  margin-top: 0.75rem;
+  line-height: 1.625;
+}
+
+.industry-cta-actions {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.industry-cta-primary-btn {
+  padding: 0.875rem 2rem;
+  background-color: var(--color-gold-500);
+  color: var(--color-navy-900);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.industry-cta-primary-btn:hover {
+  background-color: var(--color-gold-600);
+}
+
+.industry-cta-secondary-btn {
+  padding: 0.875rem 2rem;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 0.75rem;
+  transition: background-color 0.2s ease;
+}
+
+.industry-cta-secondary-btn:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+@media (min-width: 640px) {
+  .industry-related-header {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+
+  .industry-cta-actions {
+    flex-direction: row;
+  }
+}
+
 @media (min-width: 768px) {
+  .industry-faq-question {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+
+  .industry-faq-answer,
+  .industry-cta-desc {
+    font-size: 0.875rem;
+    line-height: 1.625;
+  }
+
+  .industry-related-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .industry-cta-panel {
     padding: 3rem;
   }
