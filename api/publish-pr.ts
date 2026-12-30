@@ -1,3 +1,6 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
 interface ApiRequest {
   method?: string;
   body?: unknown;
@@ -36,7 +39,28 @@ interface PublishRequestBody {
   records?: RecordPayload[];
 }
 
-const VALID_ADMINS = new Set(['admin1', 'admin2', 'admin3']);
+const FALLBACK_ADMINS = ['vikram_09', 'kiran_13', 'raju'];
+
+function getAuthorizedAdmins(): Set<string> {
+  const admins = new Set<string>(FALLBACK_ADMINS);
+  try {
+    const authFile = path.join(process.cwd(), 'src', 'utils', 'authUsers.ts');
+    if (fs.existsSync(authFile)) {
+      const content = fs.readFileSync(authFile, 'utf8');
+      const adminBlockMatch = content.match(/export const ADMIN_USERS[\s\S]*?=\s*\[([\s\S]*?)\];/);
+      if (adminBlockMatch) {
+        const usernameMatches = adminBlockMatch[1].matchAll(/username:\s*['"]([^'"]+)['"]/g);
+        const parsedAdmins = Array.from(usernameMatches, (m) => m[1].trim()).filter(Boolean);
+        if (parsedAdmins.length > 0) {
+          return new Set(parsedAdmins);
+        }
+      }
+    }
+  } catch {
+    // Fall back to static list in serverless environments where source files aren't bundled
+  }
+  return admins;
+}
 
 async function githubRequest<T>(
   url: string,
@@ -96,7 +120,8 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   }
 
   const adminUsername = (payload.adminUsername || '').trim();
-  if (!VALID_ADMINS.has(adminUsername)) {
+  const validAdmins = getAuthorizedAdmins();
+  if (!validAdmins.has(adminUsername)) {
     res.status(403).json({ error: 'Only authorized administrators can raise a portal PR.' });
     return;
   }
