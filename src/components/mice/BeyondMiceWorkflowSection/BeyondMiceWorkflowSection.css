@@ -7,10 +7,113 @@
   position: relative;
   overflow: hidden;
   margin-bottom: 5rem;
+  box-shadow: 0 20px 25px -5px rgba(2, 6, 23, 0.2), 0 8px 10px -6px rgba(2, 6, 23, 0.2);
+}
+
+.beyond-mice-glow {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 16rem;
+  height: 16rem;
+  border-radius: 9999px;
+  background-color: rgba(201, 169, 97, 0.05);
+  filter: blur(64px);
+  pointer-events: none;
+}
+
+.beyond-mice-header {
+  text-align: left;
+  border-bottom: 1px solid #1e293b;
+  padding-bottom: 2rem;
+  margin-bottom: 2.5rem;
+}
+
+.beyond-mice-eyebrow {
+  display: block;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--color-gold-500);
+}
+
+.beyond-mice-title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.875rem;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.beyond-mice-desc {
+  color: #94a3b8;
+  font-size: 0.75rem;
+  margin-top: 0.75rem;
+  font-weight: 300;
+  line-height: 1.625;
+  max-width: 42rem;
+}
+
+.beyond-mice-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1.5rem;
+  text-align: left;
+}
+
+.beyond-mice-step-card {
+  background-color: rgba(15, 23, 42, 0.55);
+  padding: 1.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid #1e293b;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.beyond-mice-step-badge {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 700;
+  color: var(--color-gold-500);
+  background-color: rgba(201, 169, 97, 0.1);
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.25rem;
+}
+
+.beyond-mice-step-title {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  color: #ffffff;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.beyond-mice-step-desc {
+  font-size: 11px;
+  color: #94a3b8;
+  line-height: 1.625;
+  font-weight: 300;
 }
 
 @media (min-width: 768px) {
   .beyond-mice-panel {
     padding: 3rem;
+  }
+
+  .beyond-mice-steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .beyond-mice-steps-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }

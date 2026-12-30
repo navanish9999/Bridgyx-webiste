@@ -8,46 +8,32 @@ interface WhoWeAreSectionProps {
 }
 
 const CORE_CARD_ICONS: Record<HomeHubCardItem['id'], React.ReactNode> = {
-  whoWeAre: <Building2 className="w-5 h-5" />,
-  whatWeDo: <Handshake className="w-5 h-5" />,
-  whyExists: <TrendingUp className="w-5 h-5" />,
-  premium: <ShieldCheck className="w-5 h-5" />,
+  whoWeAre: <Building2 className="who-we-are-card-icon" />,
+  whatWeDo: <Handshake className="who-we-are-card-icon" />,
+  whyExists: <TrendingUp className="who-we-are-card-icon" />,
+  premium: <ShieldCheck className="who-we-are-card-icon" />,
 };
 
 export default function WhoWeAreSection({ copy }: WhoWeAreSectionProps) {
   return (
     <section className="who-we-are-section">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-12 lg:gap-x-16 items-start">
-        <div className="lg:col-span-5 lg:sticky lg:top-28">
+      <div className="who-we-are-grid">
+        <div className="who-we-are-sticky">
           <div className="who-we-are-eyebrow">{copy.whoWeAreLabel}</div>
-          <h2 className="who-we-are-title">
-            {copy.whoWeAreTitle}
-          </h2>
-          <p className="text-slate-600 leading-relaxed mb-6 font-light">
-            {copy.whoWeAreDesc1}
-          </p>
-          <p className="text-slate-600 leading-relaxed mb-8 font-light">
-            {copy.whoWeAreDesc2}
-          </p>
-          <div className="p-5 bg-gold-50 rounded-2xl border border-gold-200/40 text-left">
-            <p className="font-serif italic text-sm text-gold-800 leading-relaxed">
-              "{copy.whoWeAreQuote}"
-            </p>
+          <h2 className="who-we-are-title">{copy.whoWeAreTitle}</h2>
+          <p className="who-we-are-text">{copy.whoWeAreDesc1}</p>
+          <p className="who-we-are-text-last">{copy.whoWeAreDesc2}</p>
+          <div className="who-we-are-quote-box">
+            <p className="who-we-are-quote">"{copy.whoWeAreQuote}"</p>
           </div>
         </div>
 
-        <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div className="who-we-are-cards">
           {copy.coreCards.map((card) => (
             <div key={card.id} className="who-we-are-card">
-              <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center mb-5 border border-slate-100 shadow-sm text-gold-500">
-                {CORE_CARD_ICONS[card.id]}
-              </div>
-              <h3 className="font-sans font-bold text-base text-navy-900 mb-2">
-                {card.title}
-              </h3>
-              <p className="text-xs text-slate-500 leading-relaxed font-light">
-                {card.desc}
-              </p>
+              <div className="who-we-are-card-icon-wrap">{CORE_CARD_ICONS[card.id]}</div>
+              <h3 className="who-we-are-card-title">{card.title}</h3>
+              <p className="who-we-are-card-desc">{card.desc}</p>
             </div>
           ))}
         </div>

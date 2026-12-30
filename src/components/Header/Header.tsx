@@ -34,11 +34,10 @@ export default function Header({ activeTab, setActiveTab, onContactClick }: Head
     <nav aria-label="Primary Navigation" className={`site-nav ${navLangClasses}`}>
       <div className="site-nav-container">
         <div className="site-nav-inner">
-          {/* Logo Brand Representation */}
           <a
             href="/"
             id="header-logo-container"
-            className="flex items-center cursor-pointer group"
+            className="nav-logo-link"
             onClick={(e) => {
               e.preventDefault();
               handleTabClick('overview');
@@ -48,7 +47,6 @@ export default function Header({ activeTab, setActiveTab, onContactClick }: Head
             <Logo variant="dark" size="md" />
           </a>
 
-          {/* Desktop Navigation */}
           <div className="nav-desktop-links">
             {HEADER_NAV_ITEMS.map((item) => {
               const isActive = activeTab === item.id;
@@ -61,52 +59,46 @@ export default function Header({ activeTab, setActiveTab, onContactClick }: Head
                     handleTabClick(item.id);
                   }}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`nav-link relative py-2 uppercase font-semibold transition-colors hover:text-gold-500 cursor-pointer ${
-                    isActive ? 'text-gold-500' : 'text-slate-500'
-                  }`}
+                  className={`nav-link ${isActive ? 'nav-link-active' : ''}`}
                 >
                   {copy.nav[item.key]}
-                  {isActive && (
-                    <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-gold-500 rounded-full" />
-                  )}
+                  {isActive && <span className="nav-link-underline" />}
                 </a>
               );
             })}
           </div>
 
-          {/* Contact Us & Language Switcher Block */}
           <div className="nav-desktop-actions">
             <LanguageSwitcher />
-            <button
-              onClick={onContactClick}
-              className="px-5 py-2.5 bg-navy-900 hover:bg-black text-white text-xs tracking-widest uppercase font-semibold rounded-xl border border-gold-500/20 hover:border-gold-500 transition-all shadow-sm flex items-center gap-x-2 cursor-pointer"
-            >
-              <MessageSquare className="w-3.5 h-3.5 text-gold-500" />
+
+            <button onClick={onContactClick} className="nav-contact-btn">
+              <MessageSquare className="nav-action-icon" />
               <span>{copy.btnContact}</span>
             </button>
           </div>
 
-          {/* Mobile Actions block */}
           <div className="nav-mobile-actions">
             <LanguageSwitcher />
           </div>
 
-          {/* Mobile Menu Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="nav-mobile-toggle"
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
           >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {mobileMenuOpen ? (
+              <X className="nav-mobile-icon" />
+            ) : (
+              <Menu className="nav-mobile-icon" />
+            )}
           </button>
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="nav-mobile-drawer animate-fade-in">
-          <div className="flex flex-col gap-y-3">
+        <div className="nav-mobile-drawer">
+          <div className="nav-mobile-list">
             {HEADER_NAV_ITEMS.map((item) => {
               const isActive = activeTab === item.id;
               return (
@@ -118,29 +110,26 @@ export default function Header({ activeTab, setActiveTab, onContactClick }: Head
                     handleTabClick(item.id);
                   }}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`nav-mobile-link font-semibold ${
-                    isActive
-                      ? 'bg-gold-50 text-gold-600 font-bold'
-                      : 'text-slate-600 hover:bg-slate-50'
-                  }`}
+                  className={`nav-mobile-link ${isActive ? 'nav-mobile-link-active' : ''}`}
                 >
                   {copy.nav[item.key]}
                 </a>
               );
             })}
           </div>
-          <div className="pt-4 border-t border-slate-100 flex flex-col gap-y-2">
-            <div className="flex justify-center py-2">
+          <div className="nav-mobile-footer">
+            <div className="nav-mobile-lang-row">
               <LanguageSwitcher />
             </div>
+
             <button
               onClick={() => {
                 setMobileMenuOpen(false);
                 onContactClick();
               }}
-              className="w-full text-center py-3.5 bg-navy-900 hover:bg-black text-white text-xs tracking-widest uppercase font-semibold rounded-xl border border-gold-500/20 flex items-center justify-center gap-x-2"
+              className="nav-mobile-contact-btn"
             >
-              <MessageSquare className="w-4 h-4 text-gold-500" />
+              <MessageSquare className="nav-mobile-gold-icon" />
               <span>{copy.btnContact}</span>
             </button>
           </div>

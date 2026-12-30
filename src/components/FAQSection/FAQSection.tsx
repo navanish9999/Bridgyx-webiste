@@ -35,16 +35,14 @@ export default function FAQSection({ onContactClick }: FAQSectionProps) {
     <div className="faq-page" dir={language === 'ar' ? 'rtl' : 'ltr'}>
       <div className="faq-container">
         {/* Header Section */}
-        <div className="max-w-3xl mb-12">
+        <div className="faq-header">
           <span className="faq-eyebrow">{copy.faqLabel}</span>
           <h1 className="faq-title">{copy.faqTitle}</h1>
-          <p className="text-slate-600 mt-4 text-base font-light leading-relaxed">
-            {copy.faqDesc}
-          </p>
+          <p className="faq-description">{copy.faqDesc}</p>
         </div>
 
         {/* Category Filters */}
-        <div className="flex flex-wrap gap-2 mb-10 border-b border-slate-100 pb-6">
+        <div className="faq-filters">
           {FAQ_CATEGORIES.map((catId) => (
             <button
               key={catId}
@@ -52,10 +50,8 @@ export default function FAQSection({ onContactClick }: FAQSectionProps) {
                 setActiveCategory(catId);
                 setExpandedId(null);
               }}
-              className={`px-4.5 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider border cursor-pointer transition-colors ${
-                activeCategory === catId
-                  ? 'bg-navy-900 border-navy-900 text-white font-bold'
-                  : 'bg-white border-slate-250 text-slate-500 hover:border-slate-350 hover:text-slate-700'
+              className={`faq-filter-btn ${
+                activeCategory === catId ? 'faq-filter-btn--active' : ''
               }`}
             >
               {copy.categories[catId]}
@@ -64,36 +60,28 @@ export default function FAQSection({ onContactClick }: FAQSectionProps) {
         </div>
 
         {/* Accordion Layout with Side Desk Promo */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div className="faq-layout">
           {/* FAQ Accordions */}
-          <div className="lg:col-span-8 space-y-4">
+          <div className="faq-list">
             {filteredFAQs.map((item) => {
               const isOpen = expandedId === item.id;
               return (
                 <div
                   key={item.id}
-                  className={`border rounded-2xl transition-all duration-300 overflow-hidden ${
-                    isOpen
-                      ? 'bg-slate-50 border-gold-500/40'
-                      : 'bg-white border-slate-200/60 hover:border-slate-300'
-                  }`}
+                  className={`faq-item ${isOpen ? 'faq-item--open' : ''}`}
                 >
                   <button
                     onClick={() => toggleAccordion(item.id)}
-                    className="w-full py-5 px-6 flex items-center justify-between text-left gap-x-4 cursor-pointer"
+                    className="faq-trigger"
                   >
-                    <h2 className="font-sans font-bold text-navy-900 text-sm md:text-base pr-4">
-                      {item.question}
-                    </h2>
+                    <h2 className="faq-question">{item.question}</h2>
                     <span
-                      className={`flex-shrink-0 text-slate-400 ${
-                        language === 'ar' ? 'mr-auto ml-0' : 'ml-auto mr-0'
+                      className={`faq-chevron-wrap ${
+                        language === 'ar' ? 'faq-chevron-wrap--rtl' : ''
                       }`}
                     >
                       <ChevronDown
-                        className={`w-5 h-5 transition-transform duration-200 ${
-                          isOpen ? 'text-gold-500 rotate-180' : ''
-                        }`}
+                        className={`faq-chevron ${isOpen ? 'faq-chevron--open' : ''}`}
                       />
                     </span>
                   </button>
@@ -105,11 +93,9 @@ export default function FAQSection({ onContactClick }: FAQSectionProps) {
                         animate={{ height: 'auto', opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
                         transition={{ duration: 0.25 }}
-                        className="border-t border-slate-200/60 bg-white"
+                        className="faq-answer-wrap"
                       >
-                        <div className="p-6 text-slate-600 font-light text-xs md:text-sm leading-relaxed">
-                          {item.answer}
-                        </div>
+                        <div className="faq-answer">{item.answer}</div>
                       </motion.div>
                     )}
                   </AnimatePresence>
@@ -119,35 +105,26 @@ export default function FAQSection({ onContactClick }: FAQSectionProps) {
           </div>
 
           {/* Quick Contact Promo Desk */}
-          <div className="lg:col-span-4 bg-navy-900 text-white rounded-2xl p-6 border border-gold-500/20 relative overflow-hidden shadow-lg shadow-navy-950/20 sticky top-28">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-gold-500/5 rounded-full blur-2xl" />
+          <div className="faq-promo-card">
+            <div className="faq-promo-glow" />
 
-            <span className="uppercase tracking-[2px] text-[9px] font-bold text-gold-500 block mb-1">
-              {copy.promoEyebrow}
-            </span>
-            <h2 className="font-serif text-xl font-bold text-white mb-3">
-              {copy.promoTitle}
-            </h2>
-            <p className="text-slate-400 text-xs font-light leading-relaxed mb-6">
-              {copy.promoDesc}
-            </p>
+            <span className="faq-promo-eyebrow">{copy.promoEyebrow}</span>
+            <h2 className="faq-promo-title">{copy.promoTitle}</h2>
+            <p className="faq-promo-desc">{copy.promoDesc}</p>
 
-            <div className="space-y-4 border-t border-slate-800 pt-6">
-              <div className="flex gap-x-3 items-center text-xs text-slate-300">
-                <span className="w-1.5 h-1.5 rounded-full bg-gold-500 flex-shrink-0" />
+            <div className="faq-promo-bullets">
+              <div className="faq-promo-bullet">
+                <span className="faq-promo-dot" />
                 <span>{copy.promoBullet1}</span>
               </div>
-              <div className="flex gap-x-3 items-center text-xs text-slate-300">
-                <span className="w-1.5 h-1.5 rounded-full bg-gold-500 flex-shrink-0" />
+              <div className="faq-promo-bullet">
+                <span className="faq-promo-dot" />
                 <span>{copy.promoBullet2}</span>
               </div>
             </div>
 
-            <button
-              onClick={onContactClick}
-              className="w-full mt-8 py-3.5 bg-gold-500 hover:bg-gold-600 text-navy-900 font-extrabold text-xs tracking-widest uppercase rounded-xl transition-colors flex items-center justify-center gap-x-2 cursor-pointer shadow shadow-gold-500/10"
-            >
-              <MessageSquare className="w-4 h-4" />
+            <button onClick={onContactClick} className="faq-promo-btn">
+              <MessageSquare className="faq-promo-btn-icon" />
               <span>{copy.btnContact}</span>
             </button>
           </div>

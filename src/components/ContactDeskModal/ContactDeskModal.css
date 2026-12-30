@@ -21,3 +21,182 @@
   text-align: left;
   position: relative;
 }
+
+.contact-modal-header {
+  padding: 2rem 2rem 1.5rem;
+  background-color: var(--color-navy-900);
+  color: #ffffff;
+  position: relative;
+}
+
+.contact-modal-glow {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 8rem;
+  height: 8rem;
+  background-color: rgba(201, 169, 97, 0.1);
+  border-radius: 9999px;
+  filter: blur(24px);
+}
+
+.contact-modal-close {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  padding: 0.5rem;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.contact-modal-close:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.contact-modal-close-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.contact-modal-eyebrow-row {
+  display: flex;
+  align-items: center;
+  column-gap: 0.5rem;
+  color: var(--color-gold-500);
+  margin-bottom: 0.375rem;
+}
+
+.contact-modal-shield-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.contact-modal-eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+
+.contact-modal-title {
+  font-family: var(--font-serif);
+  font-size: 1.875rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.contact-modal-desc {
+  color: #94a3b8;
+  font-size: 0.75rem;
+  font-weight: 300;
+  margin-top: 0.5rem;
+  line-height: 1.625;
+}
+
+.contact-modal-body {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  row-gap: 1.5rem;
+}
+
+.contact-modal-channel {
+  display: flex;
+  align-items: flex-start;
+  column-gap: 1rem;
+  padding: 1rem;
+  border-radius: 1rem;
+  background-color: #f8fafc;
+  border: 1px solid #f1f5f9;
+  transition: all 0.15s ease;
+}
+
+.contact-modal-channel-interactive {
+  cursor: pointer;
+}
+
+.contact-modal-channel-interactive:hover {
+  border-color: rgba(201, 169, 97, 0.4);
+  background-color: rgba(251, 248, 240, 0.2);
+}
+
+.contact-modal-icon-box {
+  width: 2.5rem;
+  height: 2.5rem;
+  background-color: #ffffff;
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(226, 232, 240, 0.6);
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  color: var(--color-gold-500);
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+.contact-modal-channel-interactive:hover .contact-modal-icon-box {
+  background-color: var(--color-gold-500);
+  color: #ffffff;
+}
+
+.contact-modal-channel-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: #94a3b8;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  display: block;
+}
+
+.contact-modal-channel-value {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-navy-900);
+  display: block;
+  margin-top: 0.125rem;
+}
+
+.contact-modal-channel-sub {
+  font-size: 10.5px;
+  color: #64748b;
+  margin-top: 0.25rem;
+  display: block;
+  font-weight: 300;
+}
+
+.contact-modal-address {
+  font-size: 11px;
+  color: #334155;
+  margin-top: 0.125rem;
+  font-weight: 300;
+  line-height: 1.625;
+}
+
+.contact-modal-footer {
+  padding-top: 1rem;
+  border-top: 1px solid #f1f5f9;
+  display: flex;
+  align-items: center;
+  column-gap: 0.5rem;
+  font-size: 10.5px;
+  color: #64748b;
+  justify-content: center;
+}
+
+.contact-modal-check-icon {
+  width: 1rem;
+  height: 1rem;
+  color: var(--color-gold-500);
+}
+
+.contact-modal-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--color-gold-800);
+}

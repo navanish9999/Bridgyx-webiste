@@ -10,6 +10,22 @@
   padding-inline: 1.5rem;
 }
 
+.privacy-header {
+  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 2rem;
+  margin-bottom: 3rem;
+}
+
+.privacy-eyebrow {
+  display: block;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
 .privacy-title {
   font-family: var(--font-serif);
   font-size: 2.25rem;
@@ -19,8 +35,113 @@
   margin-bottom: 1rem;
 }
 
+.privacy-subtitle {
+  color: #64748b;
+  font-size: 0.875rem;
+  font-weight: 300;
+  line-height: 1.625;
+  max-width: 42rem;
+}
+
+.privacy-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  color: #334155;
+  font-size: 0.875rem;
+  font-weight: 300;
+  line-height: 1.625;
+}
+
+.privacy-highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.privacy-highlight-card {
+  padding: 1.25rem;
+  background-color: #f8fafc;
+  border-radius: 1rem;
+  border: 1px solid #f1f5f9;
+  display: flex;
+  flex-direction: column;
+  row-gap: 0.75rem;
+}
+
+.privacy-highlight-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--color-gold-500);
+}
+
+.privacy-highlight-title {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.5rem;
+  color: var(--color-navy-900);
+  font-weight: 700;
+}
+
+.privacy-highlight-desc {
+  font-size: 0.75rem;
+  color: #64748b;
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+.privacy-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.privacy-section-title {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  color: var(--color-navy-900);
+  font-weight: 700;
+}
+
+.privacy-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-left: 1rem;
+}
+
+.privacy-list-item {
+  display: flex;
+  align-items: flex-start;
+  column-gap: 0.5rem;
+}
+
+.privacy-list-icon {
+  width: 1rem;
+  height: 1rem;
+  color: var(--color-gold-500);
+  margin-top: 0.125rem;
+  flex-shrink: 0;
+}
+
+.privacy-email-link {
+  color: var(--color-gold-600);
+  font-weight: 600;
+}
+
+.privacy-email-link:hover {
+  text-decoration: underline;
+}
+
 @media (min-width: 768px) {
   .privacy-title {
     font-size: 3rem;
+  }
+
+  .privacy-highlights-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

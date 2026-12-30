@@ -9,6 +9,22 @@
   padding-inline: 1rem;
 }
 
+.growth-programs-header {
+  max-width: 48rem;
+  text-align: left;
+  margin-bottom: 4rem;
+}
+
+.growth-programs-badge {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  color: #94a3b8;
+}
+
 .growth-programs-title {
   font-family: var(--font-serif);
   font-weight: 700;
@@ -16,6 +32,15 @@
   line-height: 1.1;
   letter-spacing: -0.025em;
   color: var(--color-navy-900);
+}
+
+.growth-programs-description {
+  margin-top: 1rem;
+  max-width: 42rem;
+  font-size: 0.875rem;
+  line-height: 1.625;
+  font-weight: 300;
+  color: #64748b;
 }
 
 @media (min-width: 640px) {

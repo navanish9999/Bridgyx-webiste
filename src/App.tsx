@@ -18,6 +18,7 @@ import IndustriesHub from './components/IndustriesHub/IndustriesHub';
 import IndustryLandingPage from './components/IndustryLandingPage/IndustryLandingPage';
 import NotFound from './components/NotFound/NotFound';
 import ContactDeskModal from './components/ContactDeskModal/ContactDeskModal';
+import './App.css';
 import { useLanguage } from './LanguageContext';
 import { STATIC_ROUTE_SEO, type RouteSeoMeta } from './data/seoConfig';
 import { getIndustryBySlug } from './data/industriesData';
@@ -229,7 +230,7 @@ export default function App() {
   const navActiveTab = activeTab.startsWith('industries/') ? 'industries' : activeTab;
 
   return (
-    <div className="bg-white min-h-screen text-slate-700 font-sans flex flex-col justify-between selection:bg-gold-100 selection:text-gold-900">
+    <div className="app-shell">
       <div>
         <Header
           activeTab={navActiveTab}
@@ -237,7 +238,7 @@ export default function App() {
           onContactClick={handleContactOpen}
         />
 
-        <main className="relative overflow-hidden">
+        <main className="app-main">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeTab}

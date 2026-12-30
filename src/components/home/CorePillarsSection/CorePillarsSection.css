@@ -10,6 +10,13 @@
   padding-inline: 1.5rem;
 }
 
+.core-pillars-header {
+  text-align: center;
+  max-width: 42rem;
+  margin-inline: auto;
+  margin-bottom: 4rem;
+}
+
 .core-pillars-eyebrow {
   font-size: 10px;
   font-weight: 700;
@@ -28,6 +35,78 @@
   margin-top: 0.75rem;
 }
 
+.core-pillars-desc {
+  color: #94a3b8;
+  font-size: 0.875rem;
+  margin-top: 1rem;
+  font-weight: 300;
+}
+
+.core-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.core-pillar-card {
+  background-color: rgba(30, 41, 59, 0.5);
+  border: 1px solid #1e293b;
+  padding: 2rem;
+  border-radius: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.3s ease;
+}
+
+.core-pillar-card:hover {
+  background-color: var(--color-navy-800);
+  border-color: rgba(201, 169, 97, 0.3);
+}
+
+.core-pillar-num {
+  font-family: var(--font-mono);
+  font-size: 1.875rem;
+  font-weight: 800;
+  color: rgba(201, 169, 97, 0.2);
+  transition: color 0.15s ease;
+}
+
+.core-pillar-card:hover .core-pillar-num {
+  color: rgba(201, 169, 97, 0.4);
+}
+
+.core-pillar-title {
+  font-size: 1.125rem;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  margin-top: 1rem;
+  margin-bottom: 0.75rem;
+  color: #ffffff;
+}
+
+.core-pillar-desc {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  line-height: 1.625;
+  font-weight: 300;
+}
+
+.core-pillar-footer {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(30, 41, 59, 0.6);
+  text-align: left;
+}
+
+.core-pillar-tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--color-gold-500);
+  text-transform: uppercase;
+}
+
 @media (min-width: 768px) {
   .core-pillars-section {
     padding-block: 6rem;
@@ -36,10 +115,18 @@
   .core-pillars-title {
     font-size: 2.25rem;
   }
+
+  .core-pillars-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (min-width: 1024px) {
   .core-pillars-title {
     font-size: 3rem;
+  }
+
+  .core-pillars-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }

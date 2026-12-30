@@ -27,19 +27,17 @@ export default function LanguageSwitcher() {
         aria-haspopup="true"
         aria-expanded={isOpen}
       >
-        <Globe className="w-3.5 h-3.5 text-gold-500" />
+        <Globe className="lang-switcher-globe" />
         <span>{currentLanguageOption.short}</span>
         <ChevronDown
-          className={`w-3 h-3 text-slate-400 transition-transform duration-200 ${
-            isOpen ? 'rotate-180' : ''
-          }`}
+          className={`lang-switcher-chevron ${isOpen ? 'lang-switcher-chevron-open' : ''}`}
         />
       </button>
 
       {isOpen && (
-        <div className="lang-switcher-dropdown scrollbar-thin scrollbar-thumb-slate-200">
-          <div className="px-3 py-1.5 border-b border-slate-50 mb-1">
-            <span className="text-[9px] font-bold text-slate-400 tracking-wider uppercase">
+        <div className="lang-switcher-dropdown">
+          <div className="lang-switcher-header">
+            <span className="lang-switcher-header-label">
               {getLanguageSwitcherLabel(language)}
             </span>
           </div>
@@ -52,16 +50,12 @@ export default function LanguageSwitcher() {
                   setLanguage(lang.code);
                   setIsOpen(false);
                 }}
-                className={`w-full text-left px-4 py-2 text-xs font-medium transition-colors flex items-center justify-between cursor-pointer ${
-                  isSelected
-                    ? 'bg-gold-50 text-gold-700 font-bold'
-                    : 'text-slate-600 hover:bg-slate-50 hover:text-navy-900'
+                className={`lang-switcher-option ${
+                  isSelected ? 'lang-switcher-option-selected' : ''
                 }`}
               >
                 <span>{lang.label}</span>
-                <span className="text-[10px] font-mono text-slate-400 font-semibold">
-                  {lang.short}
-                </span>
+                <span className="lang-switcher-short">{lang.short}</span>
               </button>
             );
           })}

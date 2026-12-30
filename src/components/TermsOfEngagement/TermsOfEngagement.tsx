@@ -3,99 +3,112 @@ import { CheckCircle, Scale, Clock } from 'lucide-react';
 import './TermsOfEngagement.css';
 
 export default function TermsOfEngagement() {
-
   return (
     <div id="terms-of-engagement-view" className="terms-page">
       <div className="terms-container">
-        
         {/* HEADER SECTION */}
-        <div className="border-b border-slate-100 pb-8 mb-12">
-          <span className="uppercase tracking-[2.5px] text-[10px] font-bold text-slate-400 block mb-2">
-            OPERATIONAL FRAMES
-          </span>
-          <h1 className="terms-title">
-            Terms of Engagement
-          </h1>
-          <p className="text-slate-500 text-sm font-light leading-relaxed max-w-2xl">
-            The legal and operational guidelines governing active corporate representation and commercial growth programs managed by BRIDGYX in India.
+        <div className="terms-header">
+          <span className="terms-eyebrow">OPERATIONAL FRAMES</span>
+          <h1 className="terms-title">Terms of Engagement</h1>
+          <p className="terms-subtitle">
+            The legal and operational guidelines governing active corporate representation and
+            commercial growth programs managed by BRIDGYX in India.
           </p>
         </div>
 
         {/* CONTENT */}
-        <div className="space-y-10 text-slate-700 text-sm font-light leading-relaxed">
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-            <div className="p-5 bg-slate-50 rounded-2xl border border-slate-100 flex flex-col gap-y-3">
-              <Clock className="w-5 h-5 text-gold-500" />
-              <div className="font-serif text-base text-navy-900 font-bold">12-Month Cycles</div>
-              <p className="text-xs text-slate-500 font-light leading-normal">
-                Strategic campaigns require a structured, 12-month horizon to establish brand trust and lock in recurring distributors.
+        <div className="terms-body">
+          <div className="terms-highlights-grid">
+            <div className="terms-highlight-card">
+              <Clock className="terms-highlight-icon" />
+              <div className="terms-highlight-title">12-Month Cycles</div>
+              <p className="terms-highlight-desc">
+                Strategic campaigns require a structured, 12-month horizon to establish brand trust
+                and lock in recurring distributors.
               </p>
             </div>
-            <div className="p-5 bg-slate-50 rounded-2xl border border-slate-100 flex flex-col gap-y-3">
-              <CheckCircle className="w-5 h-5 text-gold-500" />
-              <div className="font-serif text-base text-navy-900 font-bold">Execution Guarantee</div>
-              <p className="text-xs text-slate-500 font-light leading-normal">
-                We define measurable commercial outcomes, monthly progress logs, and complete dedicated executive deployment.
+            <div className="terms-highlight-card">
+              <CheckCircle className="terms-highlight-icon" />
+              <div className="terms-highlight-title">Execution Guarantee</div>
+              <p className="terms-highlight-desc">
+                We define measurable commercial outcomes, monthly progress logs, and complete
+                dedicated executive deployment.
               </p>
             </div>
-            <div className="p-5 bg-slate-50 rounded-2xl border border-slate-100 flex flex-col gap-y-3">
-              <Scale className="w-5 h-5 text-gold-500" />
-              <div className="font-serif text-base text-navy-900 font-bold">Absolute Compliance</div>
-              <p className="text-xs text-slate-500 font-light leading-normal">
-                All client relationships operate in complete conformity with corporate tax laws, customs, and CDSCO rules.
+            <div className="terms-highlight-card">
+              <Scale className="terms-highlight-icon" />
+              <div className="terms-highlight-title">Absolute Compliance</div>
+              <p className="terms-highlight-desc">
+                All client relationships operate in complete conformity with corporate tax laws,
+                customs, and CDSCO rules.
               </p>
             </div>
           </div>
 
-          <section className="space-y-3">
-            <h2 className="font-serif text-xl text-navy-900 font-bold">1. Professional Scope & Active Representation</h2>
+          <section className="terms-section">
+            <h2 className="terms-section-title">
+              1. Professional Scope &amp; Active Representation
+            </h2>
             <p>
-              BRIDGYX operates solely as an on-ground business development and corporate representation force in India. All actions are authorized and coordinated through direct client sign-off. We do not provide passive consultancy reports; we actively construct commercial networks, engage target distributors, and execute negotiation pipelines.
+              BRIDGYX operates solely as an on-ground business development and corporate
+              representation force in India. All actions are authorized and coordinated through
+              direct client sign-off. We do not provide passive consultancy reports; we actively
+              construct commercial networks, engage target distributors, and execute negotiation
+              pipelines.
             </p>
           </section>
 
-          <section className="space-y-3">
-            <h2 className="font-serif text-xl text-navy-900 font-bold">2. Program Structure & Engagement</h2>
-            <p>
-              Depending on the chosen structure:
-            </p>
-            <ul className="list-disc pl-5 space-y-2">
+          <section className="terms-section">
+            <h2 className="terms-section-title">2. Program Structure &amp; Engagement</h2>
+            <p>Depending on the chosen structure:</p>
+            <ul className="terms-list">
               <li>
-                <strong>Market Access Program:</strong> Structured over a fixed 3-to-4 month span to establish market viability, profile initial distributor pools, and conduct face-to-face hosted mission meetings.
+                <strong>Market Access Program:</strong> Structured over a fixed 3-to-4 month span to
+                establish market viability, profile initial distributor pools, and conduct
+                face-to-face hosted mission meetings.
               </li>
               <li>
-                <strong>Growth Partner Program:</strong> Operates on an ongoing, annual renewable cycle. Features a dedicated commercial director representing your brand in India to continuously generate and lock in sales volume.
+                <strong>Growth Partner Program:</strong> Operates on an ongoing, annual renewable
+                cycle. Features a dedicated commercial director representing your brand in India to
+                continuously generate and lock in sales volume.
               </li>
             </ul>
           </section>
 
-          <section className="space-y-3">
-            <h2 className="font-serif text-xl text-navy-900 font-bold">3. Commercial Integrity & Exclusivity</h2>
+          <section className="terms-section">
+            <h2 className="terms-section-title">3. Commercial Integrity &amp; Exclusivity</h2>
             <p>
-              To safeguard commercial focus, BRIDGYX commits to a strict conflict-of-interest exclusion framework. We will not actively represent directly competing brands within the exact same product segment and market tier concurrently.
+              To safeguard commercial focus, BRIDGYX commits to a strict conflict-of-interest
+              exclusion framework. We will not actively represent directly competing brands within
+              the exact same product segment and market tier concurrently.
             </p>
           </section>
 
-          <section className="space-y-3">
-            <h2 className="font-serif text-xl text-navy-900 font-bold">4. Client Commitments & Input Requirements</h2>
+          <section className="terms-section">
+            <h2 className="terms-section-title">4. Client Commitments &amp; Input Requirements</h2>
             <p>
-              Clients must supply necessary product specifications, active catalog resources, pricing models, and certifications required to legally navigate the Indian market. Delay in providing these resources may alter planned timeline estimations.
+              Clients must supply necessary product specifications, active catalog resources, pricing
+              models, and certifications required to legally navigate the Indian market. Delay in
+              providing these resources may alter planned timeline estimations.
             </p>
           </section>
 
-          <section className="space-y-3">
-            <h2 className="font-serif text-xl text-navy-900 font-bold">5. Governing Jurisdictions</h2>
+          <section className="terms-section">
+            <h2 className="terms-section-title">5. Governing Jurisdictions</h2>
             <p>
-              These Terms are governed by and construed in accordance with the laws of Bengaluru, Karnataka, India, under standard arbitration procedures.
+              These Terms are governed by and construed in accordance with the laws of Bengaluru,
+              Karnataka, India, under standard arbitration procedures.
             </p>
             <p>
-              For corporate desk review or to customize your specific engagement terms, submit your draft portfolio parameters directly to <a href="mailto:business@bridgyx.in" className="text-gold-600 font-semibold hover:underline">business@bridgyx.in</a>.
+              For corporate desk review or to customize your specific engagement terms, submit your
+              draft portfolio parameters directly to{' '}
+              <a href="mailto:business@bridgyx.in" className="terms-email-link">
+                business@bridgyx.in
+              </a>
+              .
             </p>
           </section>
-
         </div>
-
       </div>
     </div>
   );
