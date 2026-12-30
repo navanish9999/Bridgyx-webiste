@@ -205,6 +205,44 @@
   transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
+.admin-select-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.admin-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-right: 2.5rem;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-select-chevron {
+  position: absolute;
+  right: 0.875rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1rem;
+  height: 1rem;
+  color: #64748b;
+  pointer-events: none;
+}
+
+[dir='rtl'] .admin-select {
+  padding-right: 0.875rem;
+  padding-left: 2.5rem;
+}
+
+[dir='rtl'] .admin-select-chevron {
+  right: auto;
+  left: 0.875rem;
+}
+
 .admin-textarea {
   min-height: 5.5rem;
   resize: vertical;
@@ -393,6 +431,57 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+}
+
+.admin-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 0.625rem;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  overflow: hidden;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.admin-filter-pill:hover {
+  border-color: var(--color-navy-900);
+}
+
+.admin-filter-pill--active {
+  background-color: var(--color-navy-900);
+  border-color: var(--color-navy-900);
+}
+
+.admin-filter-pill-btn {
+  padding: 0.4375rem 0.625rem 0.4375rem 0.875rem;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  cursor: pointer;
+}
+
+.admin-filter-pill--active .admin-filter-pill-btn {
+  color: var(--color-gold-400);
+}
+
+.admin-filter-remove-btn {
+  padding: 0.4375rem 0.5rem 0.4375rem 0.25rem;
+  color: #94a3b8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.admin-filter-remove-btn:hover:not(:disabled) {
+  color: #ef4444;
+}
+
+.admin-filter-remove-btn:disabled {
+  opacity: 0.45;
+  cursor: wait;
 }
 
 .admin-filter-btn {

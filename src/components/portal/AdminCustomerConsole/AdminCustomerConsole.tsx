@@ -2,12 +2,14 @@ import React, { useState } from 'react';
 import {
   AlertCircle,
   CheckCircle2,
+  ChevronDown,
   ExternalLink,
   Loader2,
   Pencil,
   PlusCircle,
   Trash2,
   UserPlus,
+  X,
 } from 'lucide-react';
 import { ADMIN_USERS } from '../../../utils/authUsers';
 import {
@@ -28,6 +30,7 @@ interface AdminCustomerConsoleProps {
   customers: CustomerAccount[];
   records: CustomerRecord[];
   onAddCustomerAccount: (username: string, password: string) => PortalDataPayload;
+  onDeleteCustomerAccount: (username: string) => PortalDataPayload;
   onAddRecord: (input: NewCustomerRecordInput) => PortalDataPayload;
   onUpdateRecord: (id: string, input: NewCustomerRecordInput) => PortalDataPayload;
   onDeleteRecord: (id: string) => PortalDataPayload;
@@ -45,12 +48,13 @@ export default function AdminCustomerConsole({
   customers,
   records,
   onAddCustomerAccount,
+  onDeleteCustomerAccount,
   onAddRecord,
   onUpdateRecord,
   onDeleteRecord,
   onDeleteAllRecords,
 }: AdminCustomerConsoleProps) {
-  const defaultCustomer = customers[0]?.username || 'customer1';
+  const defaultCustomer = customers[0]?.username || '';
 
   const [editingId, setEditingId] = useState<string | null>(null);
   const [customerUsername, setCustomerUsername] = useState<string>(defaultCustomer);
@@ -164,6 +168,10 @@ export default function AdminCustomerConsole({
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (!customerUsername) {
+      setFormError(copy.validationSelectCustomer);
+      return;
+    }
     if (!companyName.trim() || !summaryNotes.trim()) {
       setFormError(copy.validationMissing);
       return;
@@ -251,53 +259,43 @@ export default function AdminCustomerConsole({
             </div>
           )}
 
-          <div className="admin-form-row">
-            <div className="admin-field">
-              <div className="admin-label-row">
-                <label htmlFor="admin-customer-select" className="admin-label">
-                  {copy.fieldCustomer}
-                </label>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setShowNewCustomerForm((prev) => !prev);
-                    setCustomerFormError('');
-                  }}
-                  className="admin-new-customer-toggle"
-                >
-                  {copy.btnNewCustomer}
-                </button>
-              </div>
+          <div className="admin-field">
+            <div className="admin-label-row">
+              <label htmlFor="admin-customer-select" className="admin-label">
+                {copy.fieldCustomer}
+              </label>
+              <button
+                type="button"
+                onClick={() => {
+                  setShowNewCustomerForm((prev) => !prev);
+                  setCustomerFormError('');
+                }}
+                className="admin-new-customer-toggle"
+              >
+                {copy.btnNewCustomer}
+              </button>
+            </div>
+            <div className="admin-select-wrap">
               <select
                 id="admin-customer-select"
                 value={customerUsername}
-                onChange={(e) => setCustomerUsername(e.target.value)}
+                onChange={(e) => {
+                  setCustomerUsername(e.target.value);
+                  if (formError) setFormError('');
+                }}
                 className="admin-select"
               >
-                {customers.map((acc) => (
-                  <option key={acc.username} value={acc.username}>
-                    {acc.username}
-                  </option>
-                ))}
+                {customers.length === 0 ? (
+                  <option value="">{copy.noCustomersOption}</option>
+                ) : (
+                  customers.map((acc) => (
+                    <option key={acc.username} value={acc.username}>
+                      {acc.username}
+                    </option>
+                  ))
+                )}
               </select>
-            </div>
-
-            <div className="admin-field">
-              <label htmlFor="admin-status-select" className="admin-label">
-                {copy.fieldStatus}
-              </label>
-              <select
-                id="admin-status-select"
-                value={status}
-                onChange={(e) => setStatus(e.target.value as EngagementStatus)}
-                className="admin-select"
-              >
-                {STATUS_OPTIONS.map((item) => (
-                  <option key={item} value={item}>
-                    {item}
-                  </option>
-                ))}
-              </select>
+              <ChevronDown className="admin-select-chevron" aria-hidden="true" />
             </div>
           </div>
 
@@ -389,22 +387,48 @@ export default function AdminCustomerConsole({
             />
           </div>
 
-          <div className="admin-field">
-            <label htmlFor="admin-program-select" className="admin-label">
-              {copy.fieldProgram}
-            </label>
-            <select
-              id="admin-program-select"
-              value={program}
-              onChange={(e) => setProgram(e.target.value)}
-              className="admin-select"
-            >
-              {PROGRAM_OPTIONS.map((prog) => (
-                <option key={prog} value={prog}>
-                  {prog}
-                </option>
-              ))}
-            </select>
+          <div className="admin-form-row">
+            <div className="admin-field">
+              <label htmlFor="admin-program-select" className="admin-label">
+                {copy.fieldProgram}
+              </label>
+              <div className="admin-select-wrap">
+                <select
+                  id="admin-program-select"
+                  value={program}
+                  onChange={(e) => setProgram(e.target.value)}
+                  className="admin-select"
+                >
+                  {PROGRAM_OPTIONS.map((prog) => (
+                    <option key={prog} value={prog}>
+                      {prog}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown className="admin-select-chevron" aria-hidden="true" />
+              </div>
+            </div>
+
+            <div className="admin-field">
+              <label htmlFor="admin-status-select" className="admin-label">
+                {copy.fieldStatus}
+              </label>
+              <div className="admin-select-wrap">
+                <select
+                  id="admin-status-select"
+                  value={status}
+                  onChange={(e) => setStatus(e.target.value as EngagementStatus)}
+                  className="admin-select"
+                >
+                  {STATUS_OPTIONS.map((item) => (
+                    <option key={item} value={item}>
+                      {item}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown className="admin-select-chevron" aria-hidden="true" />
+              </div>
+            </div>
           </div>
 
           <div className="admin-form-row">
@@ -508,9 +532,14 @@ export default function AdminCustomerConsole({
                     type="button"
                     onClick={async () => {
                       resetForm();
+                      setCustomerUsername('');
+                      setFilterCustomer('all');
                       const nextData = onDeleteAllRecords();
                       setConfirmDeleteAll(false);
-                      await triggerPublishPr(nextData, 'Clear all customer portal records');
+                      await triggerPublishPr(
+                        nextData,
+                        'Clear all customer accounts and records'
+                      );
                     }}
                     className="admin-confirm-btn"
                   >
@@ -527,7 +556,7 @@ export default function AdminCustomerConsole({
               ) : (
                 <button
                   type="button"
-                  disabled={records.length === 0 || isPublishingPr}
+                  disabled={(records.length === 0 && customers.length === 0) || isPublishingPr}
                   onClick={() => setConfirmDeleteAll(true)}
                   className="admin-delete-all-btn"
                 >
@@ -549,16 +578,42 @@ export default function AdminCustomerConsole({
               {copy.filterAll}
             </button>
             {customers.map((acc) => (
-              <button
+              <div
                 key={acc.username}
-                type="button"
-                onClick={() => setFilterCustomer(acc.username)}
-                className={`admin-filter-btn ${
-                  filterCustomer === acc.username ? 'admin-filter-btn--active' : ''
+                className={`admin-filter-pill ${
+                  filterCustomer === acc.username ? 'admin-filter-pill--active' : ''
                 }`}
               >
-                {acc.username}
-              </button>
+                <button
+                  type="button"
+                  onClick={() => setFilterCustomer(acc.username)}
+                  className="admin-filter-pill-btn"
+                >
+                  {acc.username}
+                </button>
+                <button
+                  type="button"
+                  disabled={isPublishingPr}
+                  aria-label={`Delete customer ${acc.username}`}
+                  title={`Delete customer ${acc.username}`}
+                  onClick={async () => {
+                    const nextData = onDeleteCustomerAccount(acc.username);
+                    if (filterCustomer === acc.username) {
+                      setFilterCustomer('all');
+                    }
+                    if (customerUsername === acc.username) {
+                      setCustomerUsername(nextData.customers[0]?.username || '');
+                    }
+                    await triggerPublishPr(
+                      nextData,
+                      `Remove customer ${acc.username}`
+                    );
+                  }}
+                  className="admin-filter-remove-btn"
+                >
+                  <X className="admin-btn-svg" />
+                </button>
+              </div>
             ))}
           </div>
         </div>

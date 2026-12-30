@@ -33,6 +33,8 @@ export interface PortalTranslations {
   btnSaveChanges: string;
   btnCancelEdit: string;
   validationMissing: string;
+  validationSelectCustomer: string;
+  noCustomersOption: string;
   savedBanner: string;
   prCreating: string;
   prCreatedPrefix: string;
@@ -92,6 +94,8 @@ const enPortal: PortalTranslations = {
   btnSaveChanges: 'Save & Raise PR',
   btnCancelEdit: 'Cancel Edit',
   validationMissing: 'Please enter the client company name and commercial details.',
+  validationSelectCustomer: 'Please add or select a customer first using + New Customer.',
+  noCustomersOption: 'No customers added yet',
   savedBanner: 'Customer details saved locally.',
   prCreating: 'Raising GitHub Pull Request...',
   prCreatedPrefix: 'Pull Request ready for review & merge:',

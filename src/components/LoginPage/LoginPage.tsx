@@ -99,8 +99,17 @@ export default function LoginPage({ onNavigate, onContactClick }: LoginPageProps
 
   const handleDeleteAllRecords = (): PortalDataPayload => {
     const next: PortalDataPayload = {
-      customers: portalData.customers,
+      customers: [],
       records: [],
+    };
+    updatePortalData(next);
+    return next;
+  };
+
+  const handleDeleteCustomerAccount = (targetUsername: string): PortalDataPayload => {
+    const next: PortalDataPayload = {
+      customers: portalData.customers.filter((c) => c.username !== targetUsername),
+      records: portalData.records.filter((r) => r.customerUsername !== targetUsername),
     };
     updatePortalData(next);
     return next;
@@ -162,6 +171,7 @@ export default function LoginPage({ onNavigate, onContactClick }: LoginPageProps
                   customers={portalData.customers}
                   records={portalData.records}
                   onAddCustomerAccount={handleAddCustomerAccount}
+                  onDeleteCustomerAccount={handleDeleteCustomerAccount}
                   onAddRecord={handleAddRecord}
                   onUpdateRecord={handleUpdateRecord}
                   onDeleteRecord={handleDeleteRecord}
