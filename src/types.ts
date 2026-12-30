@@ -18,14 +18,3 @@ export interface FAQItem {
   answer: string;
   category: 'general' | 'programs' | 'mice';
 }
-
-export interface ProgramDetails {
-  id: string;
-  name: string;
-  tagline: string;
-  objective: string;
-  bestSuitedFor: string;
-  deliverables: string[];
-  timeline: string;
-  expectedOutcomes: string[];
-}

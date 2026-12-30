@@ -1,0 +1,43 @@
+.who-we-are-section {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+  padding-block: 5rem;
+  border-top: 1px solid #f1f5f9;
+}
+
+.who-we-are-eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--color-gold-500);
+  margin-bottom: 0.75rem;
+}
+
+.who-we-are-title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.875rem;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--color-navy-900);
+  margin-bottom: 1.5rem;
+}
+
+.who-we-are-card {
+  background-color: #f8fafc;
+  border-radius: 1rem;
+  padding: 2rem;
+  border: 1px solid #f1f5f9;
+}
+
+@media (min-width: 768px) {
+  .who-we-are-section {
+    padding-block: 6rem;
+  }
+
+  .who-we-are-title {
+    font-size: 2.25rem;
+  }
+}

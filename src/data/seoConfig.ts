@@ -1,42 +1,6 @@
 export const SITE_URL = 'https://bridgyx.in';
 export const SITE_NAME = 'BRIDGYX';
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/bridgyx-india-market-entry-og.jpg`;
-export const LAST_MODIFIED = '2026-12-20';
-
-export const BUSINESS_INFO = {
-  legalName: 'BRIDGYX Private Limited',
-  brandName: 'BRIDGYX',
-  tagline: 'Connecting Global Business with India.',
-  email: 'business@bridgyx.in',
-  secondaryEmail: 'vikram@bridgyx.in',
-  phone: '+91 76765 82149',
-  secondaryPhone: '+91 80501 99677',
-  address: {
-    streetAddress: '0407, Godrej Ananda, KIADB, Gummanahalli, Bagaluru',
-    addressLocality: 'Bengaluru',
-    addressRegion: 'Karnataka',
-    postalCode: '562149',
-    addressCountry: 'IN',
-  },
-  sameAs: [
-    'https://www.linkedin.com/company/bridgyx/',
-    'https://www.instagram.com/brid.gyx/',
-  ],
-  areaServed: [
-    'India',
-    'United States',
-    'South Korea',
-    'Japan',
-    'Germany',
-    'United Kingdom',
-    'France',
-    'Italy',
-    'Netherlands',
-    'Sweden',
-    'Switzerland',
-    'Singapore',
-  ],
-};
 
 export interface BreadcrumbEntry {
   name: string;

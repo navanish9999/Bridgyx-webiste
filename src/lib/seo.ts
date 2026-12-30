@@ -1,5 +1,4 @@
 import {
-  BUSINESS_INFO,
   DEFAULT_OG_IMAGE,
   SITE_NAME,
   SITE_URL,
@@ -32,79 +31,6 @@ function upsertCanonical(url: string): void {
     document.head.appendChild(link);
   }
   link.href = url;
-}
-
-export function buildBaseGraphSchema() {
-  return {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Organization',
-        '@id': `${SITE_URL}/#organization`,
-        name: BUSINESS_INFO.brandName,
-        legalName: BUSINESS_INFO.legalName,
-        url: SITE_URL,
-        logo: `${SITE_URL}/favicon.png`,
-        image: DEFAULT_OG_IMAGE,
-        description:
-          'BRIDGYX is a global business development and India market entry consulting firm helping international companies enter, establish, and expand operations in India.',
-        slogan: BUSINESS_INFO.tagline,
-        email: BUSINESS_INFO.email,
-        telephone: BUSINESS_INFO.phone,
-        address: {
-          '@type': 'PostalAddress',
-          ...BUSINESS_INFO.address,
-        },
-        contactPoint: [
-          {
-            '@type': 'ContactPoint',
-            contactType: 'sales',
-            email: BUSINESS_INFO.email,
-            telephone: BUSINESS_INFO.phone,
-            areaServed: 'Worldwide',
-            availableLanguage: ['English'],
-          },
-        ],
-        sameAs: BUSINESS_INFO.sameAs,
-      },
-      {
-        '@type': 'ProfessionalService',
-        '@id': `${SITE_URL}/#service`,
-        name: 'BRIDGYX India Market Entry Consulting',
-        url: SITE_URL,
-        image: DEFAULT_OG_IMAGE,
-        provider: { '@id': `${SITE_URL}/#organization` },
-        email: BUSINESS_INFO.email,
-        telephone: BUSINESS_INFO.phone,
-        address: {
-          '@type': 'PostalAddress',
-          ...BUSINESS_INFO.address,
-        },
-        areaServed: BUSINESS_INFO.areaServed.map((name) => ({
-          '@type': 'Country',
-          name,
-        })),
-        serviceType: [
-          'India Market Entry Consulting',
-          'India Market Research',
-          'Indian Distributor Identification',
-          'Indian Importer Identification',
-          'B2B Business Development',
-          'Local Business Representation',
-          'Commercial Partnership Development',
-        ],
-      },
-      {
-        '@type': 'WebSite',
-        '@id': `${SITE_URL}/#website`,
-        url: SITE_URL,
-        name: SITE_NAME,
-        description: 'Global Business Development and India Market Entry Consulting Firm',
-        publisher: { '@id': `${SITE_URL}/#organization` },
-        inLanguage: 'en',
-      },
-    ],
-  };
 }
 
 function buildBreadcrumbSchema(breadcrumbs: BreadcrumbEntry[]) {

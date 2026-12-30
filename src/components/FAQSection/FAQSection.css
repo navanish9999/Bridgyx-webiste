@@ -1,0 +1,41 @@
+.faq-page {
+  background-color: #ffffff;
+  min-height: 100vh;
+  padding-block: 3rem;
+  text-align: left;
+}
+
+.faq-container {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+.faq-eyebrow {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--color-gold-500);
+  margin-bottom: 0.5rem;
+}
+
+.faq-title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 2.25rem;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  color: var(--color-navy-900);
+}
+
+@media (min-width: 768px) {
+  .faq-page {
+    padding-block: 4rem;
+  }
+
+  .faq-title {
+    font-size: 3rem;
+  }
+}

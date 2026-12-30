@@ -1,0 +1,13 @@
+.industry-execution-panel {
+  background-color: #f8fafc;
+  border-radius: 1.5rem;
+  padding: 2rem;
+  border: 1px solid #f1f5f9;
+  margin-bottom: 5rem;
+}
+
+@media (min-width: 768px) {
+  .industry-execution-panel {
+    padding: 3rem;
+  }
+}

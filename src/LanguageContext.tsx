@@ -1,11 +1,9 @@
-// LanguageContext.tsx
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { translations, LanguageCode, languages, LanguageOption } from './translations';
+import { LanguageCode, languages, LanguageOption } from './translations';
 
 interface LanguageContextProps {
   language: LanguageCode;
   setLanguage: (lang: LanguageCode) => void;
-  t: (key: string) => string;
   languages: LanguageOption[];
   currentLanguageOption: LanguageOption;
 }
@@ -20,15 +18,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
   }, [language]);
 
-  const t = (key: string): string => {
-    const translationSet = translations[language] || translations['en'];
-    return translationSet[key] !== undefined ? translationSet[key] : (translations['en'][key] || key);
-  };
-
-  const currentLanguageOption = languages.find(l => l.code === language) || languages[0];
+  const currentLanguageOption = languages.find((l) => l.code === language) || languages[0];
 
   return (
-    <LanguageContext.Provider value={{ language, setLanguage, t, languages, currentLanguageOption }}>
+    <LanguageContext.Provider value={{ language, setLanguage, languages, currentLanguageOption }}>
       {children}
     </LanguageContext.Provider>
   );
