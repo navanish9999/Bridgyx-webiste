@@ -1,4 +1,24 @@
 {
-  "customers": [],
-  "records": []
+  "customers": [
+    {
+      "username": "xyz",
+      "password": "xyz",
+      "role": "customer"
+    }
+  ],
+  "records": [
+    {
+      "customerUsername": "xyz",
+      "companyName": "abc",
+      "program": "Market Access Program",
+      "sector": "medical",
+      "targetRegion": "pan india",
+      "status": "Onboarding",
+      "nextMilestone": "jhbhbh",
+      "summaryNotes": "iunujbiihbih",
+      "updatedBy": "vikram_09",
+      "id": "rec-1798647069575-uxduz",
+      "updatedAt": "2026-12-30T16:11:09.575Z"
+    }
+  ]
 }
