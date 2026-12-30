@@ -7,7 +7,7 @@
 }
 
 .site-nav-container {
-  max-width: 80rem;
+  max-width: 84rem;
   margin-inline: auto;
   padding-inline: 1.5rem;
 }
@@ -16,6 +16,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  column-gap: 1.25rem;
   height: 5rem;
   transition: all 0.3s ease;
 }
@@ -27,6 +28,7 @@
 .nav-logo-link {
   display: flex;
   align-items: center;
+  flex-shrink: 0;
   cursor: pointer;
 }
 
@@ -88,8 +90,8 @@
 .nav-link {
   position: relative;
   padding-block: 0.5rem;
-  font-size: 12px;
-  letter-spacing: 0.1em;
+  font-size: 11px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   font-weight: 600;
   color: #64748b;
@@ -151,12 +153,40 @@
   white-space: pre-line;
 }
 
+.nav-login-btn {
+  padding: 0.5625rem 0.9375rem;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  color: var(--color-navy-900);
+  display: flex;
+  align-items: center;
+  column-gap: 0.375rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.nav-login-btn:hover {
+  border-color: var(--color-navy-900);
+}
+
+.nav-login-btn-active {
+  background-color: var(--color-gold-50);
+  border-color: var(--color-gold-500);
+  color: var(--color-gold-700);
+}
+
 .nav-contact-btn {
-  padding: 0.625rem 1.25rem;
+  padding: 0.5625rem 1.0625rem;
   background-color: var(--color-navy-900);
   color: #ffffff;
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
+  font-size: 11px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   font-weight: 600;
   border-radius: 0.75rem;
@@ -164,7 +194,7 @@
   box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   display: flex;
   align-items: center;
-  column-gap: 0.5rem;
+  column-gap: 0.4375rem;
   white-space: nowrap;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -193,6 +223,29 @@
   display: flex;
   justify-content: center;
   padding-block: 0.5rem;
+}
+
+.nav-mobile-login-btn {
+  width: 100%;
+  text-align: center;
+  padding-block: 0.75rem;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: var(--color-navy-900);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: 0.5rem;
+  transition: border-color 0.15s ease;
+}
+
+.nav-mobile-login-btn:hover {
+  border-color: var(--color-navy-900);
 }
 
 .nav-mobile-contact-btn {
@@ -229,7 +282,8 @@
   .nav-desktop-actions {
     display: flex;
     align-items: center;
-    column-gap: 0.75rem;
+    column-gap: 0.625rem;
+    flex-shrink: 0;
   }
 
   .nav-mobile-actions {
@@ -237,17 +291,15 @@
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1240px) {
   .nav-desktop-links {
     display: flex;
     align-items: center;
-    column-gap: 1.25rem;
-    font-size: 0.875rem;
-    font-weight: 500;
+    column-gap: 1.125rem;
   }
 
   .nav-lang-long .nav-desktop-links {
-    column-gap: 1rem;
+    column-gap: 0.875rem;
   }
 
   .nav-mobile-toggle,
@@ -256,12 +308,21 @@
   }
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 1380px) {
+  .site-nav-inner {
+    column-gap: 2rem;
+  }
+
   .nav-desktop-links {
-    column-gap: 1.75rem;
+    column-gap: 1.5rem;
+  }
+
+  .nav-link {
+    font-size: 12px;
+    letter-spacing: 0.085em;
   }
 
   .nav-lang-long .nav-desktop-links {
-    column-gap: 1rem;
+    column-gap: 1.125rem;
   }
 }

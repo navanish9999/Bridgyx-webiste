@@ -1,0 +1,10 @@
+{
+  "customers": [
+    {
+      "username": "customer1",
+      "password": "Customer@123",
+      "role": "customer"
+    }
+  ],
+  "records": []
+}

@@ -1,8 +1,10 @@
 import React from 'react';
-import { Linkedin, Instagram, CheckCircle, MessageCircle } from 'lucide-react';
+import { Linkedin, Instagram, CheckCircle, MessageCircle, User } from 'lucide-react';
 import Logo from '../Logo/Logo';
 import { useLanguage } from '../../LanguageContext';
+import { useAuth } from '../../AuthContext';
 import { getFooterTranslations } from '../utils/footerTranslations';
+import { getLoginTranslations } from '../utils/loginTranslations';
 import './Footer.css';
 
 interface FooterProps {
@@ -12,7 +14,9 @@ interface FooterProps {
 export default function Footer({ onTabClick }: FooterProps) {
   const currentYear = new Date().getFullYear();
   const { language } = useLanguage();
+  const { user } = useAuth();
   const copy = getFooterTranslations(language);
+  const loginCopy = getLoginTranslations(language);
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, tabId: string) => {
     e.preventDefault();
@@ -87,6 +91,25 @@ export default function Footer({ onTabClick }: FooterProps) {
                 </a>
               ))}
             </div>
+
+            {user && (
+              <div className="footer-session-box">
+                <span className="footer-section-heading">{loginCopy.signedInEyebrow}</span>
+                <div className="footer-session-row">
+                  <a
+                    href="/login"
+                    onClick={(e) => handleNavClick(e, 'login')}
+                    className="footer-user-pill"
+                  >
+                    <User className="footer-user-icon" />
+                    <span>{user.username}</span>
+                    <span className="footer-role-badge">
+                      {user.role === 'admin' ? loginCopy.adminBadge : loginCopy.customerBadge}
+                    </span>
+                  </a>
+                </div>
+              </div>
+            )}
           </div>
 
           <div className="footer-desk-col">

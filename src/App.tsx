@@ -18,6 +18,7 @@ import IndustriesHub from './components/IndustriesHub/IndustriesHub';
 import IndustryLandingPage from './components/IndustryLandingPage/IndustryLandingPage';
 import NotFound from './components/NotFound/NotFound';
 import ContactDeskModal from './components/ContactDeskModal/ContactDeskModal';
+import LoginPage from './components/LoginPage/LoginPage';
 import './App.css';
 import { useLanguage } from './LanguageContext';
 import { STATIC_ROUTE_SEO, type RouteSeoMeta } from './data/seoConfig';
@@ -32,6 +33,7 @@ const STATIC_ROUTES = [
   'industries',
   'mice',
   'faq',
+  'login',
   'privacy-policy',
   'terms-of-engagement',
 ];
@@ -217,6 +219,8 @@ export default function App() {
         return <MiceEcosystem />;
       case 'faq':
         return <FAQSection onContactClick={handleContactOpen} />;
+      case 'login':
+        return <LoginPage onNavigate={handleTabChange} onContactClick={handleContactOpen} />;
       case 'privacy-policy':
         return <PrivacyPolicy />;
       case 'terms-of-engagement':
