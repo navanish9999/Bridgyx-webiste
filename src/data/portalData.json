@@ -1,4 +1,24 @@
 {
-  "customers": [],
-  "records": []
+  "customers": [
+    {
+      "username": "demo",
+      "password": "demo123",
+      "role": "customer"
+    }
+  ],
+  "records": [
+    {
+      "customerUsername": "demo",
+      "companyName": "abc ltd",
+      "program": "Market Access Program",
+      "sector": "healthcare",
+      "targetRegion": "pan india",
+      "status": "Onboarding",
+      "nextMilestone": "thn",
+      "summaryNotes": "dgfnfghfghh",
+      "updatedBy": "vikram_09",
+      "id": "rec-1798688608509-t96l1",
+      "updatedAt": "2026-12-31T03:43:28.509Z"
+    }
+  ]
 }
